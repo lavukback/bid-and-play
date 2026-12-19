@@ -51,11 +51,30 @@ async function startGame(key){
   turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];
   $("gameModal").classList.remove("hidden");document.body.style.overflow="hidden";setPrice(1);render();
 }
+async function evaluateGame(){
+  const status=$("juryStatus"), result=$("juryResult");
+  if(!status||!result)return;
+  status.textContent="Yapay zekâ jüri üyeleri koleksiyonları inceliyor...";
+  result.classList.add("hidden");
+  try{
+    const response=await fetch("/api/evaluate-game",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,collections:{A:collections.A,B:collections.B}})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Değerlendirme yapılamadı.");
+    $("juryWinner").textContent=data.winner==="tie"?"🤝 Berabere!":`🏆 Kazanan: Oyuncu ${data.winner}`;
+    $("juryReason").textContent=data.reason||"";
+    $("juryA").textContent=data.strengthsA||"";
+    $("juryB").textContent=data.strengthsB||"";
+    result.classList.remove("hidden");
+    status.textContent="Değerlendirme tamamlandı";
+  }catch(error){
+    status.textContent=`Yapay zekâ değerlendirmesi yapılamadı: ${error.message}`;
+  }
+}
 function sell(player){
   const p=price();if(p>maxSpend(player)||collections[player].length>=5){showToast("Bu oyuncunun bütçesi bu satış için yeterli değil.");return}
   const item=items[turn];balance[player]-=p;collections[player].push(item);history.push({round:turn+1,item,player,price:p});turn++;
   setPrice(1);render();
-  if(turn===10)showToast("İhaleler tamamlandı! Koleksiyonlar hazır.");
+  if(turn===10){showToast("İhaleler tamamlandı! Yapay zekâ jürisi karar veriyor.");evaluateGame();}
   else showToast(`${item}, ${player} oyuncusuna $${p} karşılığında satıldı.`);
 }
 document.querySelectorAll(".game-card").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");startGame(card.dataset.category)}));
