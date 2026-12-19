@@ -16,23 +16,37 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
 
 const fallback = {
-  food: ["Kısır","Adana Kebap","Mantı","Suşi","Lahmacun","İskender","Pizza","Mercimek Çorbası","Künefe","Hamburger"],
-  dessert: ["San Sebastian Cheesecake","Baklava","Tiramisu","Profiterol","Kazandibi","Magnolia","Künefe","Sufle","Dondurma","Trileçe"],
-  tech: ["Kablosuz kulaklık","Mekanik klavye","Akıllı saat","Taşınabilir SSD","Oyun kolu","Monitör","Tablet","Powerbank","Mikrofon","Webcam"],
-  travel: ["Deniz manzaralı otel gecesi","Uçak bileti","Butik kahvaltı","Spa paketi","Müze kartı","Tekne turu","Şehir içi ulaşım kartı","Gurme akşam yemeği","Doğa yürüyüşü turu","Konser bileti"]
+  food: ["Kısır", "Adana Kebap", "Mantı", "Suşi", "Lahmacun", "İskender", "Pizza", "Mercimek Çorbası", "Künefe", "Hamburger"],
+  dessert: ["San Sebastian Cheesecake", "Baklava", "Tiramisu", "Profiterol", "Kazandibi", "Magnolia", "Künefe", "Sufle", "Dondurma", "Trileçe"],
+  tech: ["Kablosuz kulaklık", "Mekanik klavye", "Akıllı saat", "Taşınabilir SSD", "Oyun kolu", "Monitör", "Tablet", "Powerbank", "Mikrofon", "Webcam"],
+  travel: ["Deniz manzaralı otel gecesi", "Uçak bileti", "Butik kahvaltı", "Spa paketi", "Müze kartı", "Tekne turu", "Şehir içi ulaşım kartı", "Gurme akşam yemeği", "Doğa yürüyüşü turu", "Konser bileti"],
+  pizza: ["Mozzarella", "Taze fesleğen", "San Marzano domates", "Parmesan", "Mantar", "Siyah zeytin", "Sucuk", "Ananas", "Konserve mısır", "Aşırı acı sos"],
+  burger: ["Dana smash köfte", "Cheddar", "Karamelize soğan", "Turşu", "Gevrek marul", "Özel burger sosu", "Çıtır bacon", "Olgun domates", "Fazla pişmiş köfte", "Bayat peynir"],
+  cuisine: ["Japon suşisi", "İtalyan risottosu", "Meksika tacosu", "Tayland pad thai", "Hint butter chicken", "İspanyol paellası", "Gürcü haçapurisi", "Kore bibimbap", "İngiliz jöleli yemeği", "İskandinav surströmming"],
+  istanbul: ["Moda", "Bebek", "Nişantaşı", "Caddebostan", "Etiler", "Balat", "Kadıköy", "Bağcılar", "Esenyurt", "Sultangazi"],
+  series: ["Ezel", "Avrupa Yakası", "Kurtlar Vadisi", "Aşk-ı Memnu", "Behzat Ç.", "Leyla ile Mecnun", "Şahsiyet", "Yargı", "İşler Güçler", "İkinci Bahar"],
+  characters: ["Ezel Bayraktar", "Polat Alemdar", "Süleyman Çakır", "Behzat Ç.", "Bihter Ziyagil", "Burhan Altıntop", "Mecnun Çınar", "Yılmaz karakteri (İşler Güçler)", "Harun (Behzat Ç.)", "Aslı (Avrupa Yakası)"],
+  destinations: ["İtalya", "Yunanistan", "Japonya", "Maldivler", "İsviçre", "İspanya", "Tayland", "Hindistan", "İzlanda", "Fas"]
 };
 
 app.post("/api/generate-auction", async (req, res) => {
   const { category = "food" } = req.body || {};
   const labels = {
-    food: "Yemek İhalesi",
-    dessert: "Tatlı İhalesi",
-    tech: "Teknoloji İhalesi",
-    travel: "Seyahat İhalesi",
-    custom: "Sürpriz İhale"
-  };
+  "food": "Yemek İhalesi",
+  "dessert": "Tatlı İhalesi",
+  "tech": "Teknoloji İhalesi",
+  "travel": "Seyahat İhalesi",
+  "pizza": "En İyi Pizza",
+  "burger": "En İyi Hamburger",
+  "cuisine": "Dünya Mutfakları",
+  "istanbul": "İstanbul'da Yaşam",
+  "series": "Türk Dizileri",
+  "characters": "Türk Dizi Karakterleri",
+  "destinations": "Tatil Rotaları",
+  "custom": "Sürpriz İhale"
+};
   if (!process.env.OPENAI_API_KEY) {
-    const key = Object.hasOwn(fallback, category) ? category : "food";
+    const key = Object.hasOwn(fallback, category) ? category : (category === "custom" ? Object.keys(fallback)[Math.floor(Math.random()*Object.keys(fallback).length)] : "food");
     const items = [...fallback[key]].sort(() => Math.random() - 0.5).slice(0, 10);
     return res.json({ title: labels[category] || "Sürpriz İhale", items, source: "demo" });
   }
@@ -55,7 +69,7 @@ app.post("/api/generate-auction", async (req, res) => {
     res.json({ title: labels[category] || "Sürpriz İhale", items, source: "ai" });
   } catch (error) {
     console.error("AI içerik üretimi başarısız:", error.message);
-    const key = Object.hasOwn(fallback, category) ? category : "food";
+    const key = Object.hasOwn(fallback, category) ? category : (category === "custom" ? Object.keys(fallback)[Math.floor(Math.random()*Object.keys(fallback).length)] : "food");
     res.status(200).json({ title: labels[category] || "Sürpriz İhale", items: [...fallback[key]].sort(() => Math.random() - 0.5), source: "fallback", warning: "AI üretimi kullanılamadı; hazır içerik havuzu kullanıldı." });
   }
 });
