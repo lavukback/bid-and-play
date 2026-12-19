@@ -74,5 +74,56 @@ app.post("/api/generate-auction", async (req, res) => {
   }
 });
 
+
+const categoryNames = {
+  food:"Yemek", dessert:"Tatlı", tech:"Teknoloji", travel:"Seyahat",
+  pizza:"En İyi Pizza", burger:"En İyi Hamburger", cuisine:"Dünya Mutfakları",
+  istanbul:"İstanbul'da Yaşam", series:"Türk Dizileri",
+  characters:"Türk Dizi Karakterleri", destinations:"Tatil Rotaları"
+};
+
+app.post("/api/evaluate-game", async (req, res) => {
+  const { category, collections } = req.body || {};
+  const valid = (list) => Array.isArray(list) && list.length === 5 && list.every(x => typeof x === "string" && x.length <= 160);
+  if (!categoryNames[category] || !collections || !valid(collections.A) || !valid(collections.B)) {
+    return res.status(400).json({ error: "Değerlendirme için iki oyuncunun da 5 ürünü gerekli." });
+  }
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(503).json({ error: "Yapay zekâ jüri servisi için Render ortamında OPENAI_API_KEY tanımlanmalı." });
+  }
+  const criteria = {
+    pizza: "Pizza malzemelerinin lezzet uyumu, denge, çeşitlilik ve birlikte iyi bir pizza oluşturma potansiyeli.",
+    burger: "Köfte, peynir, ekmekle uyumlu malzemeler, sos dengesi, doku ve bütünlüklü hamburger oluşturma potansiyeli.",
+    series: "Dizilerin anlatı kalitesi, senaryo, oyunculuk, özgünlük, kültürel etki ve genel izleyici değeri. Bir araya gelme/kompozisyon arama.",
+    characters: "Karakterlerin derinliği, yazımı, oyunculuk performansı, unutulmazlığı ve hikâyeye etkisi. Bir araya gelme/kompozisyon arama.",
+    istanbul: "Semtleri yaşanabilirlik, ulaşım, yeşil alan, sosyal imkânlar ve günlük hayatın pratikliği açısından; genelleme ve damgalamadan değerlendir.",
+    destinations: "Seyahat deneyimi, kültürel/doğal çeşitlilik, ulaşım ve ziyaretçi açısından genel çekicilik.",
+    cuisine: "Yemeklerin lezzet, özgünlük, mutfak kültürü ve çeşitlilik açısından genel değeri.",
+    food: "Yemeklerin lezzeti, niteliği, özgünlüğü ve genel çekiciliği.",
+    dessert: "Tatlıların lezzeti, teknik niteliği, dengesi ve genel çekiciliği.",
+    tech: "Ürünlerin kullanışlılığı, performansı, dayanıklılığı ve genel faydası.",
+    travel: "Seyahat seçeneklerinin deneyim değeri, çeşitliliği ve kullanışlılığı."
+  };
+  try {
+    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const prompt = `BID & PLAY oyununda ${categoryNames[category]} kategorisi bitti. Oyuncu A'nın koleksiyonu: ${JSON.stringify(collections.A)}. Oyuncu B'nin koleksiyonu: ${JSON.stringify(collections.B)}.\n\nKazananı yalnızca koleksiyonların niteliğine göre belirle. İhale fiyatlarını, harcanan veya kalan parayı, teklif miktarlarını ve satın alma sırasını ASLA değerlendirme; bu bilgiler kararın parçası değildir. Her iki tarafı aynı ölçütlerle değerlendir. Kategori ölçütleri: ${criteria[category]}.\n\nKısa, eğlenceli ama gerekçeli bir jüri kararı ver. Açık fark yoksa tie seç. Yalnızca şu JSON biçiminde yanıtla: {"winner":"A"|"B"|"tie","reason":"Türkçe 2-4 cümlelik karar gerekçesi","strengthsA":"Oyuncu A'nın güçlü yanı, 1-2 cümle","strengthsB":"Oyuncu B'nin güçlü yanı, 1-2 cümle"}`;
+    const response = await client.chat.completions.create({
+      model: "gpt-4o-mini",
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: "Sen tarafsız, tutarlı ve eğlenceli bir oyun jürisisin. Bütçe ve fiyat bilgilerini asla kullanma. Sadece verilen koleksiyonları değerlendir ve yalnızca geçerli JSON döndür." },
+        { role: "user", content: prompt }
+      ],
+      temperature: 0.6
+    });
+    const result = JSON.parse(response.choices[0].message.content || "{}");
+    if (!["A","B","tie"].includes(result.winner) || !result.reason) throw new Error("Jüri yanıtı geçersiz.");
+    res.json({ winner: result.winner, reason: String(result.reason).slice(0,1200), strengthsA: String(result.strengthsA || "").slice(0,500), strengthsB: String(result.strengthsB || "").slice(0,500) });
+  } catch (error) {
+    console.error("AI jüri değerlendirmesi başarısız:", error.message);
+    res.status(500).json({ error: "Yapay zekâ değerlendirmesi sırasında hata oluştu. Biraz sonra tekrar deneyin." });
+  }
+});
+
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 app.listen(port, () => console.log(`Bid & Play çalışıyor: http://localhost:${port}`));
