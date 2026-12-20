@@ -32,33 +32,46 @@ function price(){let n=Math.floor(Number($("priceInput").value));if(!Number.isFi
 function setPrice(n){$("priceInput").value=Math.max(1,Math.min(20,Math.floor(n)||1));render()}
 
 const imageCache = new Map(); let imageRequestToken = 0;
-function auctionImageQuery(name, key){
-  const people = ["characters","animechars","wwe","marvel","dc","animebattle","seriesbattle","wwebattle","mythology","footballlegends","villains"];
-  const food = ["food","dessert","pizza","burger","cuisine"];
-  if(people.includes(key)) return `${name} full length portrait full body`;
-  if(food.includes(key)) return `${name} whole dish food photography`;
-  if(["tech"].includes(key)) return `${name} complete product photo full view`;
-  if(["travel","destinations","istanbul"].includes(key)) return `${name} wide view landscape photo`;
-  return `${name} full view photo`;
-}
+// Exact encyclopedia page names prevent broad image searches from returning cosplay or unrelated photos.
+const imagePageMap = {
+  food: {"Kısır":"Kisir","Adana Kebap":"Adana kebabı","Mantı":"Manti (food)","Suşi":"Sushi","Lahmacun":"Lahmacun","İskender":"İskender kebap","Pizza":"Pizza","Mercimek Çorbası":"Lentil soup","Künefe":"Knafeh","Hamburger":"Hamburger"},
+  dessert: {"San Sebastian Cheesecake":"Basque cheesecake","Baklava":"Baklava","Tiramisu":"Tiramisu","Profiterol":"Profiterole","Kazandibi":"Kazandibi","Magnolia":"Magnolia pudding","Künefe":"Knafeh","Sufle":"Chocolate soufflé","Dondurma":"Dondurma","Trileçe":"Tres leches cake"},
+  tech: {"Kablosuz kulaklık":"Wireless headphones","Mekanik klavye":"Computer keyboard","Akıllı saat":"Smartwatch","Taşınabilir SSD":"Solid-state drive","Oyun kolu":"Game controller","Monitör":"Computer monitor","Tablet":"Tablet computer","Powerbank":"Power bank","Mikrofon":"Microphone","Webcam":"Webcam"},
+  travel: {"Deniz manzaralı otel gecesi":"Hotel","Uçak bileti":"Air travel","Butik kahvaltı":"Breakfast","Spa paketi":"Spa","Müze kartı":"Museum","Tekne turu":"Boat tour","Şehir içi ulaşım kartı":"Public transport","Gurme akşam yemeği":"Fine dining","Doğa yürüyüşü turu":"Hiking","Konser bileti":"Concert"},
+  pizza: {"Mozzarella":"Mozzarella","Taze fesleğen":"Basil","San Marzano domates":"San Marzano tomato","Parmesan":"Parmigiano-Reggiano","Mantar":"Mushroom","Siyah zeytin":"Olive","Sucuk":"Sucuk","Ananas":"Pineapple","Konserve mısır":"Sweet corn","Aşırı acı sos":"Hot sauce"},
+  burger: {"Dana smash köfte":"Ground beef","Cheddar":"Cheddar cheese","Karamelize soğan":"Caramelized onion","Turşu":"Pickled cucumber","Gevrek marul":"Lettuce","Özel burger sosu":"Hamburger sauce","Çıtır bacon":"Bacon","Olgun domates":"Tomato","Fazla pişmiş köfte":"Hamburger","Bayat peynir":"Cheese"},
+  cuisine: {"Japon suşisi":"Sushi","İtalyan risottosu":"Risotto","Meksika tacosu":"Taco","Tayland pad thai":"Pad thai","Hint butter chicken":"Butter chicken","İspanyol paellası":"Paella","Gürcü haçapurisi":"Khachapuri","Kore bibimbap":"Bibimbap","İngiliz jöleli yemeği":"Jelly (dessert)","İskandinav surströmming":"Surströmming"},
+  istanbul: {"Moda":"Moda, Istanbul","Bebek":"Bebek, Istanbul","Nişantaşı":"Nişantaşı","Caddebostan":"Caddebostan","Etiler":"Etiler","Balat":"Balat, Istanbul","Kadıköy":"Kadıköy","Bağcılar":"Bağcılar","Esenyurt":"Esenyurt","Sultangazi":"Sultangazi"},
+  series: {"Ezel":"Ezel (TV series)","Avrupa Yakası":"Avrupa Yakası","Kurtlar Vadisi":"Valley of the Wolves","Aşk-ı Memnu":"Aşk-ı Memnu (2008 TV series)","Behzat Ç.":"Behzat Ç. Bir Ankara Polisiyesi","Leyla ile Mecnun":"Leyla ile Mecnun","Şahsiyet":"Persona (TV series)","Yargı":"Yargı (TV series)","İşler Güçler":"İşler Güçler","İkinci Bahar":"İkinci Bahar"},
+  characters: {"Ezel Bayraktar":"Ezel Bayraktar","Polat Alemdar":"Polat Alemdar","Süleyman Çakır":"Süleyman Çakır","Behzat Ç.":"Behzat Ç. (character)","Bihter Ziyagil":"Bihter Ziyagil","Burhan Altıntop":"Burhan Altıntop","Mecnun Çınar":"Mecnun Çınar","Yılmaz karakteri (İşler Güçler)":"İşler Güçler","Harun (Behzat Ç.)":"Behzat Ç.","Aslı (Avrupa Yakası)":"Avrupa Yakası"},
+  destinations: {"İtalya":"Italy","Yunanistan":"Greece","Japonya":"Japan","Maldivler":"Maldives","İsviçre":"Switzerland","İspanya":"Spain","Tayland":"Thailand","Hindistan":"India","İzlanda":"Iceland","Fas":"Morocco"},
+  animechars: {"Goku (Dragon Ball)":"Son Goku","Naruto Uzumaki":"Naruto Uzumaki","Monkey D. Luffy":"Monkey D. Luffy","Roronoa Zoro":"Roronoa Zoro","Itachi Uchiha":"Itachi Uchiha","Levi Ackerman":"Levi Ackerman","Satoru Gojo":"Satoru Gojo","Eren Yeager":"Eren Yeager","Light Yagami":"Light Yagami","Vegeta":"Vegeta"},
+  wwe: {"The Undertaker":"The Undertaker","John Cena":"John Cena","Randy Orton":"Randy Orton","Rey Mysterio":"Rey Mysterio","Edge":"Edge (wrestler)","Roman Reigns":"Roman Reigns","Triple H":"Triple H","The Rock":"Dwayne Johnson","Shawn Michaels":"Shawn Michaels","Batista":"Dave Bautista"},
+  anime: {"Attack on Titan":"Attack on Titan","Death Note":"Death Note","One Piece":"One Piece","Naruto: Shippuden":"Naruto: Shippuden","Fullmetal Alchemist: Brotherhood":"Fullmetal Alchemist: Brotherhood","Hunter x Hunter":"Hunter × Hunter","Steins;Gate":"Steins;Gate","Demon Slayer":"Demon Slayer: Kimetsu no Yaiba","Cowboy Bebop":"Cowboy Bebop","Dragon Ball Z":"Dragon Ball Z"},
+  villains: {"Joker (The Dark Knight)":"Joker (The Dark Knight)","Darth Vader (Star Wars)":"Darth Vader","Thanos (Marvel)":"Thanos","Hannibal Lecter":"Hannibal Lecter","Sauron (The Lord of the Rings)":"Sauron","Madara Uchiha (Naruto)":"Madara Uchiha","Sōsuke Aizen (Bleach)":"Sōsuke Aizen","Frieza (Dragon Ball)":"Frieza","Griffith (Berserk)":"Griffith (Berserk)","Lord Voldemort (Harry Potter)":"Lord Voldemort"},
+  marvel: {"Thor":"Thor (Marvel Comics)","Hulk":"Hulk (comics)","Iron Man":"Iron Man","Doctor Strange":"Doctor Strange","Scarlet Witch":"Scarlet Witch","Thanos":"Thanos","Captain Marvel":"Carol Danvers","Loki":"Loki (Marvel Comics)","Black Panther":"Black Panther (character)","Spider-Man":"Spider-Man"},
+  dc: {"Superman":"Superman","Batman":"Batman","Wonder Woman":"Wonder Woman","The Flash":"Flash (DC Comics)","Aquaman":"Aquaman","Darkseid":"Darkseid","Green Lantern":"Green Lantern","Shazam":"Shazam (DC Comics)","Martian Manhunter":"Martian Manhunter","Doomsday":"Doomsday (DC Comics)"},
+  animebattle: {"Goku":"Son Goku","Saitama":"Saitama (One-Punch Man)","Naruto Uzumaki":"Naruto Uzumaki","Satoru Gojo":"Satoru Gojo","Monkey D. Luffy":"Monkey D. Luffy","Ichigo Kurosaki":"Ichigo Kurosaki","Madara Uchiha":"Madara Uchiha","Levi Ackerman":"Levi Ackerman","Eren Yeager":"Eren Yeager","Vegeta":"Vegeta"},
+  seriesbattle: {"John Wick":"John Wick (character)","Geralt of Rivia":"Geralt of Rivia","Homelander":"Homelander (The Boys)","Walter White":"Walter White (Breaking Bad)","The Terminator":"The Terminator (character)","Sherlock Holmes":"Sherlock Holmes","Darth Vader":"Darth Vader","Neo (The Matrix)":"Neo (The Matrix)","Eleven (Stranger Things)":"Eleven (Stranger Things)","Jack Reacher":"Jack Reacher"},
+  wwebattle: {"The Undertaker":"The Undertaker","Stone Cold Steve Austin":"Stone Cold Steve Austin","The Rock":"Dwayne Johnson","John Cena":"John Cena","Hulk Hogan":"Hulk Hogan","Shawn Michaels":"Shawn Michaels","Triple H":"Triple H","Brock Lesnar":"Brock Lesnar","Randy Orton":"Randy Orton","Roman Reigns":"Roman Reigns"},
+  mythology: {"Zeus":"Zeus","Poseidon":"Poseidon","Hades":"Hades","Athena":"Athena","Thor (Norse mythology)":"Thor","Odin":"Odin","Loki (Norse mythology)":"Loki","Ra":"Ra","Anubis":"Anubis","Hercules":"Heracles"},
+  footballlegends: {"Lionel Messi":"Lionel Messi","Cristiano Ronaldo":"Cristiano Ronaldo","Pelé":"Pelé","Diego Maradona":"Diego Maradona","Zinedine Zidane":"Zinedine Zidane","Ronaldinho":"Ronaldinho","Ronaldo Nazário":"Ronaldo (Brazilian footballer)","Thierry Henry":"Thierry Henry","Johan Cruyff":"Johan Cruyff","Kylian Mbappé":"Kylian Mbappé"}
+};
 async function loadAuctionImage(name, key){
   const img=$("itemImage"), emoji=$("itemEmoji"); if(!img||!emoji)return;
   const token=++imageRequestToken; img.classList.add("hidden"); img.removeAttribute("src"); emoji.classList.remove("hidden");
   if(!name)return;
-  const query = auctionImageQuery(name, key);
+  const page=imagePageMap[key]?.[name]; if(!page)return;
   try {
-    let url=imageCache.get(query);
-    if(!url){
-      const api=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url|size&iiurlwidth=1000&format=json&origin=*`;
-      const response=await fetch(api); if(!response.ok)throw new Error("image search failed");
-      const data=await response.json();
-      const candidates=Object.values(data.query?.pages||{}).filter(x=>/\.(jpg|jpeg|png|webp)$/i.test(x.title||"")&&x.imageinfo?.[0]?.thumburl&&x.imageinfo?.[0]?.width>=500&&x.imageinfo?.[0]?.height>=350);
-      const scored=candidates.map(x=>{const info=x.imageinfo[0],ratio=info.width/info.height;let score=info.width*info.height;if(ratio<0.48||ratio>2.1)score*=0.35;else if(ratio<0.62||ratio>1.65)score*=0.75;return {url:info.thumburl,score};}).sort((a,b)=>b.score-a.score);
-      url=scored[0]?.url||null; if(url)imageCache.set(query,url);
+    let url=imageCache.get(page);
+    if(url===undefined){
+      const response=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(page)}`,{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("image not found");
+      const data=await response.json(); url=data.thumbnail?.source||null; imageCache.set(page,url);
     }
     if(token!==imageRequestToken)return;
     if(url){img.src=url;img.alt=name;img.classList.remove("hidden");emoji.classList.add("hidden");}
-  } catch(e) { /* Keep emoji fallback when no suitable image is available. */ }
+  } catch(e) { /* Keep the emoji rather than show an unrelated image. */ }
 }
 function render(){
   const done=turn>=10, current=items[turn];
