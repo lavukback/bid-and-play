@@ -13,5 +13,25 @@
 .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}.category-card{min-height:220px;padding:22px}.category-card .game-icon{width:58px;height:58px;font-size:30px;background:#f0efff}.category-card strong{font-size:18px;margin-top:22px}.category-card small{font-size:11px;max-width:290px;line-height:1.6}.category-back{border:0;background:transparent;color:var(--blue);font:700 10px var(--font);padding:0 0 12px;cursor:pointer}.category-view{scroll-margin-top:20px}
 @media(max-width:600px){.category-grid{grid-template-columns:1fr}.category-card{min-height:185px}.category-card strong{font-size:15px;margin-top:15px}.category-card small{font-size:9px}}
 
-.item-visual{width:100%;height:150px;display:grid;place-items:center;margin:0 auto 12px;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#f0efff,#f8f8fc)}.item-image{width:auto;max-width:76%;height:100%;max-height:150px;object-fit:contain;display:block}.item-visual .item-emoji{font-size:58px;margin:0}.item-card{overflow:hidden}.game-card .game-icon{position:relative}
-@media(max-width:600px){.item-visual{height:130px}.item-image{max-height:130px;max-width:76%}}
+.item-visual{width:100%;height:210px;display:grid;place-items:center;margin:0 auto 12px;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#f0efff,#f8f8fc)}.item-image{width:100%;height:100%;object-fit:contain;display:block}.item-visual .item-emoji{font-size:58px;margin:0}.item-card{overflow:hidden}.game-card .game-icon{position:relative}
+@media(max-width:600px){.item-visual{height:180px}}
+
+
+/* BID & PLAY — PLAYFUL COLOR THEME v9 */
+:root{--ink:#20213a;--muted:#73758d;--line:#e7e6f2;--blue:#6755e8;--blue-dark:#5140cf;--blue-soft:#f0edff;--mint:#20b9c8;--bg:#f7f7fc;--white:#fff;--font:"DM Sans",sans-serif;--display:"Manrope",sans-serif}
+body{background:radial-gradient(ellipse at 8% 0%,#fff0e8 0,transparent 34%),radial-gradient(ellipse at 94% 12%,#eeeaff 0,transparent 34%),var(--bg);color:var(--ink)}
+.ambient-one{background:radial-gradient(circle,#e9dfff 0,transparent 70%)}.ambient-two{background:radial-gradient(circle,#dff8f5 0,transparent 70%)}
+.topbar{border-bottom-color:#e8e4f3}.brand-mark{background:linear-gradient(135deg,#6755e8,#9a63e8);box-shadow:0 7px 18px #765ce83b}.brand-word>span,.eyebrow,.nav-active,nav a:hover,.text-link span,.section-heading .count-label b{color:#6755e8}
+.primary,.party-action{background:linear-gradient(110deg,#6755e8,#8b5ce8 58%,#ed7b91);box-shadow:0 8px 20px #765ce833}.primary:hover{background:linear-gradient(110deg,#5845d7,#7b4ed9 58%,#df6880)}
+.game-card,.steps article,.auction-preview,.floating-note,.party-setup,.party-dynamic-card{box-shadow:0 8px 28px #3f32600a;border-color:#e9e5f3}
+.game-card:hover,.game-card.selected{border-color:#bcb0ff;box-shadow:0 15px 34px #6755e81c}.game-card:after{background:#f2efff}.game-card:hover:after,.game-card.selected:after{background:#ebe5ff}
+.game-icon{box-shadow:inset 0 0 0 1px #ffffffa8}.food-icon{background:#fff0e4}.dessert-icon{background:#fff0f5}.tech-icon{background:#efefff}.travel-icon{background:#e3f8f5}
+.custom-row{background:linear-gradient(105deg,#f0edff,#fff0e9 58%,#e7faf7);border-color:#e8e1fa}.surprise-icon{color:#6755e8;border-color:#e4dcff}.outline{border-color:#d9d0ff;color:#6755e8}.outline:hover{background:#6755e8}
+.how-section{border-top-color:#e8e4f3}.steps article{background:#fff}.step-no{color:#8b7ce8}.bottom-banner{background:linear-gradient(110deg,#29234c,#5140a2 58%,#7654b8)}
+.local-pill{border-color:#e8e2f4;background:#fff}.local-pill i,.live-dot,.live-label i{background:#20b9a8;box-shadow:0 0 0 4px #def8f2}.avatar{background:#f0edff;color:#6755e8}
+.preview-visual{background:linear-gradient(135deg,#fff0e7,#eeeaff 58%,#e3f8f5)}.round-pill{background:#f0edff;color:#6755e8}.preview-meter i{background:linear-gradient(90deg,#6755e8,#ed7b91)}.player-dot.a{background:#6755e8}.player-dot.b{background:#20b9c8}
+.category-card .game-icon{background:linear-gradient(135deg,#f0edff,#fff0e9)}.category-back{color:#6755e8}.item-visual{background:linear-gradient(135deg,#fff1e8,#f0edff 58%,#e5f9f7);border:1px solid #ebe5f7}
+.party-setup,.party-dynamic-card{background:#fff}.party-prompt-card{background:linear-gradient(135deg,#fff,#f1edff 58%,#e9faf8);border-color:#e8e1fa}.party-kicker{color:#6755e8}.party-chip.active{background:#f0edff;border-color:#d7ccff;color:#6755e8}.party-result{background:#f0edff;color:#5543c8}.party-hidden-info{background:#fff5e9;border-color:#f5e4cc}
+button,.game-card{ -webkit-tap-highlight-color:transparent }
+input:focus,textarea:focus,select:focus{outline-color:#8b78f0}
+@media(prefers-reduced-motion:no-preference){.game-card,.primary,.outline,.party-action{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.game-card:hover{transform:translateY(-3px)}}
