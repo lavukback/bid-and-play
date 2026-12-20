@@ -108,7 +108,8 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 async function startGame(key){
   category=key==="surprise"?shuffle(Object.keys(catalog))[0]:key;
   items=shuffle(catalog[category].items);source="demo";
-  const tier=$("auctionTier")?.value||"mixed";
+  const tier=$("auctionTier")?.value||sessionStorage.getItem("bidplay_auction_tier")||"mixed";
+  try{sessionStorage.setItem("bidplay_auction_tier",tier)}catch(e){}
   const recentKey="bidplay_recent_auction_v1";
   let recent={};try{recent=JSON.parse(localStorage.getItem(recentKey)||"{}")}catch(e){recent={}}
   const recentItems=Array.isArray(recent[category])?recent[category]:[];
@@ -153,5 +154,5 @@ $("priceInput").addEventListener("blur",()=>setPrice(price()));
 $("sellA").addEventListener("click",()=>sell("A"));$("sellB").addEventListener("click",()=>sell("B"));
 $("freeA")?.addEventListener("click",()=>giveFree("A"));$("freeB")?.addEventListener("click",()=>giveFree("B"));
 $("historyToggle").addEventListener("click",()=>$("historyList").classList.toggle("hidden"));
-$("resetGame").addEventListener("click",()=>{turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];items=shuffle(catalog[category].items);source="demo";setPrice(1);render();showToast("Oyun sıfırlandı.")});
+$("resetGame").addEventListener("click",async()=>{const tier=$("auctionTier")?.value||sessionStorage.getItem("bidplay_auction_tier")||"mixed";turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];items=shuffle(catalog[category].items);source="demo";try{const r=await fetch("/api/generate-auction",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,tier,recentItems:[]})});if(r.ok){const data=await r.json();if(Array.isArray(data.items)&&data.items.length===10){items=data.items;source=data.source||"curated"}}}catch(e){}setPrice(1);render();showToast("Oyun seçtiğin havuzla sıfırlandı.")});
 $("newGame").addEventListener("click",()=>startGame(category));

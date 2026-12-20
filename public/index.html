@@ -53,7 +53,17 @@
         </div>
       </section>
       <section class="section games-section category-view hidden" id="games">
-        <div class="section-heading"><div><button class="category-back" data-category-back>← Kategorilere dön</button><div class="eyebrow">İHALE OYUNLARI</div><h2>Hangi ihaleyi oynuyoruz?</h2><p>İhale türünü seç ve koleksiyonunu oluşturmaya başla.</p></div><span class="count-label">22 İHALE MODU <b>✦</b></span></div>
+        <div class="section-heading"><div><button class="category-back" data-category-back>← Kategorilere dön</button><div class="eyebrow">İHALE OYUNLARI</div><h2>Önce havuzunu seç</h2><p>Havuzu belirle, ardından oynamak istediğin ihale kategorisine bas.</p></div><span class="count-label">22 İHALE MODU <b>✦</b></span></div>
+        <div class="auction-pool-setup" aria-label="İhale havuzu seçimi">
+          <label class="auction-tier-label" for="auctionTier">1. ADIM · İHALE HAVUZU</label>
+          <select id="auctionTier" class="party-input auction-tier">
+            <option value="mixed" selected>Karışık Efsaneler · Popüler + keşif + sürpriz</option>
+            <option value="popular">Efsaneler · Herkesin bildiği seçenekler</option>
+            <option value="discovery">Keşif · Daha az bilinen seçenekler</option>
+          </select>
+          <p>Seçtiğin havuz, aşağıdan açacağın tüm ihale kategorilerinde kullanılacak.</p>
+        </div>
+        <div class="auction-category-step"><span>2. ADIM</span> Hangi kategoriyi oynuyoruz?</div>
         <div class="game-grid">
           <button class="game-card selected" data-category="food"><span class="card-topline"><span class="game-icon">🥘</span><span class="game-index">01</span></span><strong>Yemek İhalesi</strong><small>En sevilen yemekleri koleksiyonuna kat.</small><span class="game-bottom"><span>10 ürün <i>·</i> 2 oyuncu</span><b>↗</b></span></button>
           <button class="game-card" data-category="dessert"><span class="card-topline"><span class="game-icon">🍰</span><span class="game-index">02</span></span><strong>Tatlı İhalesi</strong><small>Tatlı rekabetin en keyifli hâli.</small><span class="game-bottom"><span>10 ürün <i>·</i> 2 oyuncu</span><b>↗</b></span></button>
@@ -111,7 +121,7 @@
   <div class="modal-backdrop hidden" id="gameModal">
     <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="close-modal" id="closeModal" aria-label="Kapat">×</button>
-      <div class="modal-head"><div class="eyebrow">BID & PLAY <span>/</span> OYUN ODASI</div><h2 id="modalTitle">Yemek İhalesi</h2><p>İki oyuncu · Kişi başı $20 bütçe · Toplam 10 ürün</p><label class="auction-tier-label" for="auctionTier">İHALE HAVUZU</label><select id="auctionTier" class="party-input auction-tier"><option value="mixed" selected>Karışık · Popüler + keşif + sürpriz</option><option value="popular">Efsaneler · Herkesin bildiği</option><option value="discovery">Keşif · Daha az bilinenler</option></select></div>
+      <div class="modal-head"><div class="eyebrow">BID & PLAY <span>/</span> OYUN ODASI</div><h2 id="modalTitle">Yemek İhalesi</h2><p>İki oyuncu · Kişi başı $20 bütçe · Toplam 10 ürün</p></div>
       <div class="player-strip">
         <div class="player-box player-a"><div class="player-avatar">A</div><div class="player-details"><small>OYUNCU A</small><strong id="balanceA">$20.00</strong><em id="countA">0 / 5 ürün</em></div><div class="player-progress"><i id="progressA"></i></div></div>
         <div class="player-box player-b"><div class="player-avatar">B</div><div class="player-details"><small>OYUNCU B</small><strong id="balanceB">$20.00</strong><em id="countB">0 / 5 ürün</em></div><div class="player-progress"><i id="progressB"></i></div></div>

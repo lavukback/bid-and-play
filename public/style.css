@@ -143,3 +143,11 @@ button,.outline,.game-card,.category-card{cursor:pointer;-webkit-tap-highlight-c
 .party-wheel-result{font-size:clamp(24px,5vw,38px);font-weight:900;text-align:center;padding:22px 12px;margin:12px 0;border-radius:18px;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(20,220,190,.18));border:1px solid rgba(255,255,255,.15)}
 .quick-timer{font-size:clamp(48px,12vw,76px);font-weight:950;text-align:center;line-height:1.1;padding:16px;color:#fff;background:linear-gradient(135deg,#6d4aff,#ff4fa3);border-radius:18px;margin:10px 0}
 @media(max-width:600px){.free-transfer-actions{flex-direction:column}.auction-tier{max-width:100%;width:100%}}
+
+/* Pre-game auction pool selection */
+.auction-pool-setup{max-width:620px;margin:0 0 24px;padding:18px 20px;border:1px solid #59456d;border-radius:18px;background:linear-gradient(120deg,#28203f,#20363d);box-shadow:0 12px 30px #05030d44}
+.auction-pool-setup .auction-tier-label{margin-top:0}
+.auction-pool-setup .auction-tier{width:100%;max-width:100%;font-size:15px;padding:13px 14px}
+.auction-pool-setup p{margin:9px 0 0;color:#bdb5d1;font-size:13px;line-height:1.5}
+.auction-category-step{display:flex;align-items:center;gap:10px;margin:10px 0 15px;color:#f7f3ff;font-size:17px;font-weight:800}
+.auction-category-step span{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border-radius:8px;background:#3b2b59;color:#d8c5ff;font-size:10px;letter-spacing:.12em}
