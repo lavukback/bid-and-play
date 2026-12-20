@@ -164,3 +164,9 @@ button,.outline,.game-card,.category-card{cursor:pointer;-webkit-tap-highlight-c
 .auction-pool-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:18px}
 .auction-pool-actions .primary,.auction-pool-actions .outline{padding:12px 16px}
 @media(max-width:600px){.auction-pool-actions{flex-direction:column-reverse}.auction-pool-actions button{width:100%}.auction-pool-option{padding:13px}}
+
+/* v21: expanded party-game library and concise game introductions */
+.party-library-group{margin-top:28px}.party-library-group>h3{font:800 19px var(--display);margin:7px 0 0;color:var(--ink)}
+.party-intro{background:linear-gradient(135deg,#211b35,#29203f);border:1px solid #51416d;border-radius:15px;padding:15px 17px;margin:15px 0;color:#f8f4ff}
+.party-intro:empty{display:none}.party-intro-title{font:800 13px var(--display);margin-bottom:7px;color:#fff}.party-intro p{font-size:11px;line-height:1.65;margin:0 0 10px;color:#ded6ec}.party-intro-how{font-size:10px;line-height:1.65;color:#c6bdd7;border-top:1px solid #51416d;padding-top:9px}.party-intro-how b{color:#fff}
+.party-answer-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.party-answer-buttons button{border:1px solid #51416d;background:#2a2340;color:#fff;border-radius:9px;padding:9px 12px;font:700 10px var(--font);cursor:pointer}.party-memory-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.party-memory-list span{padding:8px;border-radius:8px;background:#302742;color:#fff;font-size:10px;text-align:center}.party-memory-timer{font:800 30px var(--display);text-align:center;padding:8px;color:#fff}
