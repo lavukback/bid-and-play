@@ -32,16 +32,31 @@ function price(){let n=Math.floor(Number($("priceInput").value));if(!Number.isFi
 function setPrice(n){$("priceInput").value=Math.max(1,Math.min(20,Math.floor(n)||1));render()}
 
 const imageCache = new Map(); let imageRequestToken = 0;
+// Exact encyclopedia page names prevent broad image searches from returning cosplay or unrelated photos.
+const imagePageMap = {
+  marvel: {"Thor":"Thor (Marvel Comics)","Hulk":"Hulk (comics)","Iron Man":"Iron Man","Doctor Strange":"Doctor Strange","Scarlet Witch":"Scarlet Witch","Thanos":"Thanos","Captain Marvel":"Carol Danvers","Loki":"Loki (Marvel Comics)","Black Panther":"Black Panther (character)","Spider-Man":"Spider-Man"},
+  dc: {"Superman":"Superman","Batman":"Batman","Wonder Woman":"Wonder Woman","The Flash":"Flash (DC Comics)","Aquaman":"Aquaman","Darkseid":"Darkseid","Green Lantern":"Green Lantern","Shazam":"Shazam (DC Comics)","Martian Manhunter":"Martian Manhunter","Doomsday":"Doomsday (DC Comics)"},
+  animebattle: {"Goku":"Son Goku","Saitama":"Saitama (One-Punch Man)","Naruto Uzumaki":"Naruto Uzumaki","Satoru Gojo":"Satoru Gojo","Monkey D. Luffy":"Monkey D. Luffy","Ichigo Kurosaki":"Ichigo Kurosaki","Madara Uchiha":"Madara Uchiha","Levi Ackerman":"Levi Ackerman","Eren Yeager":"Eren Yeager","Vegeta":"Vegeta"},
+  seriesbattle: {"John Wick":"John Wick (character)","Geralt of Rivia":"Geralt of Rivia","Homelander":"Homelander (The Boys)","Walter White":"Walter White (Breaking Bad)","The Terminator":"The Terminator (character)","Sherlock Holmes":"Sherlock Holmes","Darth Vader":"Darth Vader","Neo (The Matrix)":"Neo (The Matrix)","Eleven (Stranger Things)":"Eleven (Stranger Things)","Jack Reacher":"Jack Reacher"},
+  wwebattle: {"The Undertaker":"The Undertaker","Stone Cold Steve Austin":"Stone Cold Steve Austin","The Rock":"Dwayne Johnson","John Cena":"John Cena","Hulk Hogan":"Hulk Hogan","Shawn Michaels":"Shawn Michaels","Triple H":"Triple H","Brock Lesnar":"Brock Lesnar","Randy Orton":"Randy Orton","Roman Reigns":"Roman Reigns"},
+  mythology: {"Zeus":"Zeus","Poseidon":"Poseidon","Hades":"Hades","Athena":"Athena","Thor (Norse mythology)":"Thor","Odin":"Odin","Loki (Norse mythology)":"Loki","Ra":"Ra","Anubis":"Anubis","Hercules":"Heracles"},
+  footballlegends: {"Lionel Messi":"Lionel Messi","Cristiano Ronaldo":"Cristiano Ronaldo","Pelé":"Pelé","Diego Maradona":"Diego Maradona","Zinedine Zidane":"Zinedine Zidane","Ronaldinho":"Ronaldinho","Ronaldo Nazário":"Ronaldo (Brazilian footballer)","Thierry Henry":"Thierry Henry","Johan Cruyff":"Johan Cruyff","Kylian Mbappé":"Kylian Mbappé"}
+};
 async function loadAuctionImage(name, key){
   const img=$("itemImage"), emoji=$("itemEmoji"); if(!img||!emoji)return;
   const token=++imageRequestToken; img.classList.add("hidden"); img.removeAttribute("src"); emoji.classList.remove("hidden");
   if(!name)return;
-  const query = `${name} ${["marvel","dc","animechars","animebattle"].includes(key)?"character":""} Wikimedia Commons`;
+  const page=imagePageMap[key]?.[name]; if(!page)return;
   try {
-    let url=imageCache.get(query);
-    if(!url){const api=`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=720&format=json&origin=*`;const response=await fetch(api);if(!response.ok)throw new Error("image search failed");const data=await response.json();const pages=Object.values(data.query?.pages||{});const best=pages.find(x=>/\.(jpg|jpeg|png|webp)$/i.test(x.title||"")&&x.imageinfo?.[0]?.thumburl);url=best?.imageinfo?.[0]?.thumburl||null;if(url)imageCache.set(query,url);}
-    if(token!==imageRequestToken)return; if(url){img.src=url;img.alt=name;img.classList.remove("hidden");emoji.classList.add("hidden");}
-  } catch(e) { /* Keep emoji fallback when no network/image is available. */ }
+    let url=imageCache.get(page);
+    if(url===undefined){
+      const response=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(page)}`,{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("image not found");
+      const data=await response.json(); url=data.thumbnail?.source||null; imageCache.set(page,url);
+    }
+    if(token!==imageRequestToken)return;
+    if(url){img.src=url;img.alt=name;img.classList.remove("hidden");emoji.classList.add("hidden");}
+  } catch(e) { /* Keep the emoji rather than show an unrelated image. */ }
 }
 function render(){
   const done=turn>=10, current=items[turn];
