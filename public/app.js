@@ -62,8 +62,20 @@ function sell(player){
   if(turn===10){showToast("İhaleler tamamlandı! Koleksiyonlar hazır.");}
   else showToast(`${item}, ${player} oyuncusuna $${p} karşılığında satıldı.`);
 }
-document.querySelectorAll(".game-card").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");startGame(card.dataset.category)}));
-$("quickStart").addEventListener("click",()=>startGame(category));
+function showCategory(which){
+  $("gameCategories").classList.add("hidden");
+  $("games").classList.toggle("hidden",which!=="auction");
+  $("partyGames").classList.toggle("hidden",which!=="party");
+  const target=which==="auction"?$("games"):$("partyGames");
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-open-category]").forEach(button=>button.addEventListener("click",()=>showCategory(button.dataset.openCategory)));
+document.querySelectorAll("[data-category-back]").forEach(button=>button.addEventListener("click",()=>{
+  $("games").classList.add("hidden");$("partyGames").classList.add("hidden");$("gameCategories").classList.remove("hidden");
+  $("gameCategories").scrollIntoView({behavior:"smooth",block:"start"});
+}));
+document.querySelectorAll(".game-card[data-category]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");startGame(card.dataset.category)}));
+$("quickStart").addEventListener("click",()=>showCategory("auction"));
 $("surpriseStart").addEventListener("click",()=>startGame("surprise"));
 $("closeModal").addEventListener("click",()=>{$("gameModal").classList.add("hidden");document.body.style.overflow=""});
 $("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){$("gameModal").classList.add("hidden");document.body.style.overflow=""}});

@@ -6,7 +6,48 @@
     side:["Issız adada tek başına kalmak mı, hiç tanımadığın 10 kişiyle kalmak mı?","Bir daha kahve içememek mi, bir daha çay içememek mi?","Sürekli yaz mı, sürekli kış mı?","Geçmişe yolculuk mu, geleceğe yolculuk mu?","Sınırsız para ama az boş zaman mı, bol boş zaman ama sınırlı para mı?","Her zaman doğruyu söylemek mi, herkesin sana doğruyu söylemesi mi?","Bir ay telefonsuz yaşamak mı, bir ay arkadaşlarınla görüşmemek mi?","Sadece ev yemeği mi, sadece restoran yemeği mi?","Hayat boyu aynı şehirde yaşamak mı, her yıl ülke değiştirmek mi?","Bir daha oyun oynamamak mı, bir daha dizi/film izlememek mi?","En sevdiğin yemeği her gün yemek mi, her gün yeni bir yemek denemek mi?","Bir günlüğüne ünlü olmak mı, bir günlüğüne görünmez olmak mı?"],
     group:["Zombi istilasında gruptan ilk kim hayatta kalır?","Issız adada liderliği kim üstlenir?","Gizli bir milyoner çıkma ihtimali en yüksek kişi kim?","Bir yarışma programını kazanma ihtimali en yüksek kişi kim?","En kötü yalancı kim?","Bir günlüğüne ünlü olsa en çok değişecek kişi kim?","Grubun en iyi dedektifi kim olur?","Yanlışlıkla viral olma ihtimali en yüksek kişi kim?","Bir uzaylıyla arkadaş olabilecek kişi kim?","En iyi restoranı kim seçer?","Bir macerada haritayı kaybedecek kişi kim?","Grubun en soğukkanlısı kim?","En beklenmedik yeteneği kimden çıkar?","Bir hafta boyunca plansız yaşayabilecek kişi kim?","Bir reality şovda finale kim kalır?","Grupta en iyi poker suratına sahip kişi kim?","Bir suç gizemini ilk kim çözer?","En komik bahaneyi kim uydurur?","Bir gecede ünlü olsa bunu en iyi kim yönetir?","Grubun en iyi pazarlıkçısı kim?"],
     court:["Arkadaş grubunda son dakika plan iptal etmek suç sayılmalı mı?","Bir arkadaşının sırrını, onu korumak için başkasına anlatmak haklı görülebilir mi?","Restoranda herkes kendi hesabını mı ödemeli, hesap bölüşülmeli mi?","Bir oyunda kazanmak için kuralın açıklarından yararlanmak etik mi?","Geç kalmak, haber verildiyse affedilebilir mi?","Bir arkadaşın kötü bir ilişki içindeyse fikrini söylemek zorunda mısın?","Spoiler vermek sosyal bir suç mudur?","Grup tatilinde planı çoğunluk mu, en çok araştıran kişi mi belirlemeli?","Birinin doğum gününü unutmak affedilmez mi?","Mesaja geç dönmek kabalık mıdır?"],
-    estimate:[{q:"Bir insanın kalbi günde yaklaşık kaç kez atar?",a:100000},{q:"Dünya'nın çevresi ekvatorda yaklaşık kaç kilometredir?",a:40075},{q:"Bir yılda yaklaşık kaç dakika vardır?",a:525600},{q:"Türkiye'nin yüzölçümü yaklaşık kaç km²'dir?",a:783000},{q:"Işık, bir saniyede yaklaşık kaç kilometre yol alır?",a:300000},{q:"Bir maraton kaç kilometredir?",a:42.195},{q:"Dünyada kaç kıta vardır?",a:7},{q:"Satranç tahtasında kaç kare bulunur?",a:64},{q:"İnsan vücudunda yetişkinlikte yaklaşık kaç kemik vardır?",a:206},{q:"Bir gün kaç saniyedir?",a:86400},{q:"Ay, Dünya'dan ortalama kaç kilometre uzaktadır?",a:384400},{q:"Bir futbol maçının normal süresi kaç dakikadır?",a:90},{q:"Bir yılda kaç hafta vardır?",a:52},{q:"Olimpiyat halkalarının sayısı kaçtır?",a:5},{q:"Bir düzinede kaç adet bulunur?",a:12}],
+    estimate:[
+      {q:"Dünyanın kaydedilmiş en uzun insanının boyu kaç santimetreydi?",a:272},
+      {q:"Dünyanın en uzun insanının ayakkabı numarası yaklaşık kaçtı?",a:68},
+      {q:"Amerika Birleşik Devletleri ile Hindistan'ın başkentleri arasındaki kuş uçuşu mesafe yaklaşık kaç kilometredir?",a:12000},
+      {q:"Nil Nehri'nin uzunluğu yaklaşık kaç kilometredir?",a:6650},
+      {q:"Dünyanın en derin noktası deniz seviyesinin yaklaşık kaç metre altındadır?",a:10900},
+      {q:"Bir mavi balinanın kalbi yaklaşık kaç kilogramdır?",a:180},
+      {q:"Bir deve kuşunun gözü yaklaşık kaç santimetre çapındadır?",a:5},
+      {q:"Dünyanın en büyük çölü yaklaşık kaç milyon km² alana sahiptir?",a:14},
+      {q:"Everest Dağı'nın yüksekliği kaç metredir?",a:8849},
+      {q:"Dünya ile Ay arasındaki ortalama mesafe kaç kilometredir?",a:384400},
+      {q:"Bir insanın hayatı boyunca ortalama kaç litre gözyaşı ürettiği tahmin edilir?",a:65},
+      {q:"Dünyanın en büyük karınca türünün kraliçesi yaklaşık kaç santimetre uzunluğa ulaşabilir?",a:5},
+      {q:"Japonya ile Türkiye arasındaki kuş uçuşu mesafe yaklaşık kaç kilometredir?",a:8500},
+      {q:"Dünyanın en uzun mağara sisteminin keşfedilmiş uzunluğu yaklaşık kaç kilometredir?",a:680},
+      {q:"Bir yetişkin zürafanın dili yaklaşık kaç santimetre uzunluğundadır?",a:50},
+      {q:"Dünyanın en yüksek şelalesi yaklaşık kaç metre yükseklikten dökülür?",a:979},
+      {q:"Bir kutup ayısının ağırlığı en fazla yaklaşık kaç kilograma ulaşabilir?",a:700},
+      {q:"Dünya üzerindeki bilinen en yaşlı ağaç yaklaşık kaç yaşındadır?",a:5000},
+      {q:"Mariana Çukuru'nun en derin noktası yaklaşık kaç kilometredir?",a:11},
+      {q:"Bir insanın ince bağırsağının uzunluğu yaklaşık kaç metredir?",a:6},
+      {q:"Dünyanın en büyük yolcu gemisi yaklaşık kaç metre uzunluğundadır?",a:365},
+      {q:"Bir arının bir kilogram bal üretmek için yaklaşık kaç çiçeği ziyaret etmesi gerekir?",a:4000000},
+      {q:"Sahra Çölü'nün yüzölçümü yaklaşık kaç milyon km²'dir?",a:9.2},
+      {q:"Dünyanın çevresi ekvatorda yaklaşık kaç kilometredir?",a:40075},
+      {q:"Bir filin gebelik süresi yaklaşık kaç gündür?",a:660},
+      {q:"Dünyanın en büyük adası Grönland'ın yüzölçümü yaklaşık kaç bin km²'dir?",a:2166},
+      {q:"Bir insanın ortalama yaşamında kalbi yaklaşık kaç milyar kez atar?",a:3},
+      {q:"Uluslararası Uzay İstasyonu Dünya çevresinde yaklaşık kaç dakikada tur atar?",a:90},
+      {q:"Dünyanın en uzun demiryolu tünelinin uzunluğu yaklaşık kaç kilometredir?",a:57},
+      {q:"Bir deve tek seferde yaklaşık kaç litre su içebilir?",a:100},
+      {q:"Dünyanın en büyük aktif yanardağının deniz seviyesinden yüksekliği yaklaşık kaç metredir?",a:4170},
+      {q:"Bir insanın saç teli yılda yaklaşık kaç santimetre uzar?",a:15},
+      {q:"Dünyanın en büyük mercan resifi sistemi yaklaşık kaç kilometre uzunluğundadır?",a:2300},
+      {q:"Bir kangurunun tek sıçrayışta yatayda ulaşabildiği mesafe yaklaşık kaç metredir?",a:9},
+      {q:"Dünyanın en yüksek binası yaklaşık kaç metre yüksekliğindedir?",a:828},
+      {q:"Bir insanın akciğerlerinin toplam yüzey alanı yaklaşık kaç metrekaredir?",a:70},
+      {q:"Dünya üzerindeki en büyük bilinen buzdağlarından birinin alanı yaklaşık kaç km² olabilir?",a:4000},
+      {q:"Bir timsahın yaşam süresi uygun koşullarda yaklaşık kaç yıla ulaşabilir?",a:100},
+      {q:"Dünyanın en uzun kara hayvanı olan zürafanın boyu yaklaşık kaç metreye ulaşabilir?",a:5.8},
+      {q:"Dünya'nın Güneş etrafındaki yörüngesinin uzunluğu yaklaşık kaç milyon kilometredir?",a:940}
+    ],
     names:[
       {name:"Şahan Gökbakar",category:"Türk komedyenler"},{name:"Cem Yılmaz",category:"Türk komedyenler"},{name:"Tarkan",category:"Türk şarkıcılar"},{name:"Hadise",category:"Türk şarkıcılar"},{name:"Kenan İmirzalıoğlu",category:"Türk oyuncular"},{name:"Kıvanç Tatlıtuğ",category:"Türk oyuncular"},{name:"Meryem Uzerli",category:"Türk oyuncular"},{name:"Engin Altan Düzyatan",category:"Türk oyuncular"},{name:"Acun Ilıcalı",category:"Ünlüler"},{name:"Barış Manço",category:"Türk şarkıcılar"},{name:"Leonardo DiCaprio",category:"Dünya yıldızları"},{name:"Johnny Depp",category:"Dünya yıldızları"},{name:"Tom Cruise",category:"Dünya yıldızları"},{name:"Robert Downey Jr",category:"Dünya yıldızları"},{name:"Benedict Cumberbatch",category:"Dünya yıldızları"},{name:"Cristiano Ronaldo",category:"Futbolcular"},{name:"Lionel Messi",category:"Futbolcular"},{name:"Neymar",category:"Futbolcular"},{name:"Arda Güler",category:"Futbolcular"},{name:"Sergen Yalçın",category:"Futbolcular"},{name:"Naruto Uzumaki",category:"Anime karakterleri"},{name:"Monkey D Luffy",category:"Anime karakterleri"},{name:"Satoru Gojo",category:"Anime karakterleri"},{name:"Light Yagami",category:"Anime karakterleri"},{name:"Walter White",category:"Dizi karakterleri"},{name:"Sherlock Holmes",category:"Kurgu karakterler"},{name:"Harry Potter",category:"Kurgu karakterler"},{name:"Darth Vader",category:"Kurgu karakterler"},{name:"Cleopatra",category:"Tarihi kişiler"},{name:"Albert Einstein",category:"Tarihi kişiler"}
     ]
@@ -72,7 +113,7 @@
       html=`<div class="party-dynamic-card"><h4>TAHMİNLER</h4>${state.players.map(p=>`<div class="party-player-row"><b>${escape(p)}</b><input type="number" data-estimate="${escape(p)}" placeholder="Tahmin" inputmode="numeric"></div>`).join('')}<button class="party-action" id="checkEstimates">Sonuçları hesapla</button><div id="estimateResult"></div></div>${scoreBoard()}`;
     } else if(g==='names'){
       const diff=$('nameDifficulty').value;let pool=namePool;if(diff==='easy')pool=pool.filter(x=>x.name.length<=14);if(diff==='hard')pool=pool.filter(x=>x.name.length>=12);if(!pool.length)pool=namePool;
-      const entry=pickUnused(pool);state.current=entry;setPrompt('🔤',entry.category.toLocaleUpperCase('tr-TR'),scramble(entry.name,diff),'Oyuncular ismi sesli tahmin etsin. Doğru cevabı bilen oyuncuya 1 puan ver.');
+      const entry=pickUnused(pool);state.current=entry;const parts=entry.name.trim().split(/\s+/);const scrambledName=parts.map(part=>scramble(part,diff)).join('   ');setPrompt('🔤',entry.category.toLocaleUpperCase('tr-TR'),scrambledName,'Ad ve soyad ayrı ayrı karıştırıldı. Her kelimenin harfleri kendi içinde karışık. Doğru cevabı bilen oyuncuya 1 puan ver.');
       html=`<div class="party-dynamic-card"><h4>CEVAP KONTROLÜ</h4><button class="party-action" id="revealName">Cevabı göster</button><div id="nameAnswer" class="party-result hidden">${escape(entry.name)}</div><div class="party-player-row" style="margin-top:10px"><span>Doğru bilen oyuncu</span><select id="nameWinner" class="party-input" style="max-width:180px"><option value="">Seç...</option>${state.players.map(p=>`<option>${escape(p)}</option>`).join('')}</select><button class="party-action" id="awardName">+1 puan</button></div></div>${scoreBoard()}`;
     }
     $('partyDynamic').innerHTML=html;
@@ -85,7 +126,7 @@
   $('partyBack').addEventListener('click',()=>{$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden')});
   $('partyReset').addEventListener('click',()=>{if(confirm('Bu oyunu baştan başlatmak istiyor musun?')){$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden')}});
   $('partyDynamic').addEventListener('click',e=>{
-    const secret=e.target.closest('[data-secret]');if(secret){const p=secret.dataset.secret;const box=$('secretReveal');box.classList.remove('hidden');box.textContent=p===state.liar?`${p}: SEN YALANCISIN. Konu: ${state.liarTopic}. Diğerlerinden farklı bir kelime uydur.`:`${p}: Gizli kelimen “${state.liarSecret}”. Bunu doğrudan söylemeden konuş.`;return}
+    const secret=e.target.closest('[data-secret]');if(secret){const p=secret.dataset.secret;const box=$('secretReveal');box.classList.remove('hidden');box.textContent=p===state.liar?`${p}: Bu turda sana özel bir kelime verilmedi. Konu: ${state.liarTopic}. Diğerlerinin konuşmalarını dinle ve sohbete doğal biçimde katıl.`:`${p}: Gizli kelimen “${state.liarSecret}”. Bunu doğrudan söylemeden konuş.`;return}
     const roster=e.target.closest('[data-roster]');if(roster){const i=Number(roster.dataset.roster),p=state.currentDreamPlayer,idx=state.players.indexOf(p),name=state.currentDreamOptions[i];if(name&&state.picks[idx].length<5){state.picks[idx].push(name);next()}return}
     const score=e.target.closest('[data-score]');if(score){const p=score.dataset.score;state.score[p]=Math.max(0,(state.score[p]||0)+Number(score.dataset.delta));const values=$('partyDynamic').querySelectorAll('[data-score]');values.forEach(b=>{if(b.dataset.score===p)b.closest('.party-player-row').querySelector('span').textContent=state.score[p]+' puan'});return}
     if(e.target.id==='addStory'){const input=$('storyInput');if(input.value.trim()){const p=state.players[(state.round-1)%state.players.length];state.story.push({player:p,text:input.value.trim()});next()}return}
