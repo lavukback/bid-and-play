@@ -32,3 +32,8 @@ Türkçe, açık temalı, responsive iki kişilik mini ihale oyunu. Bu sürümde
 - Oda koduyla online çok oyunculu oyun
 - Topluluk hakemliği ve davet sistemi
 - Yayına alma / hosting yapılandırması
+
+
+## Yeni parti oyunları (ilk sürüm)
+
+Platforma tek telefon üzerinden sunuculuk yapılan dokuz parti oyunu eklendi: Son Karar, Rüya Kadro (7 tema modu), Mahkeme, Kim Yalan Söylüyor?, Tarafını Seç, Grubun Kararı, Hikâyeyi Tamamla, Yaklaş Bakalım ve Karışık İsimler. Oyuncu adları oyun başlangıcında girilir; parti oyunları 2–10 kişilik grupları destekler (Mahkeme ve Kim Yalan Söylüyor? için en az 3 kişi önerilir). Parti oyunları tarayıcıda istemci tarafında çalışır; yeni API gerektirmez. Mevcut ihale oyununun kodu korunmuştur.
