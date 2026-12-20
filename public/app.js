@@ -27,7 +27,7 @@ const emojiMap = {"Kısır":"🥗","Adana Kebap":"🍢","Mantı":"🥟","Suşi":
 let category = "food", items = [], turn = 0, balance = {A:20,B:20}, collections = {A:[],B:[]}, history = [], source = "demo";
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2300)}
-function maxSpend(player){const remaining=5-collections[player].length-1;return balance[player]-Math.max(0,remaining)}
+function maxSpend(player){return balance[player]}
 function price(){let n=Math.floor(Number($("priceInput").value));if(!Number.isFinite(n))n=1;return Math.max(1,Math.min(20,n))}
 function setPrice(n){$("priceInput").value=Math.max(1,Math.min(20,Math.floor(n)||1));render()}
 
