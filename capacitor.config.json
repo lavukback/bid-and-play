@@ -1,5 +1,9 @@
 {
   "appId": "com.bidandplay.app",
   "appName": "BID & PLAY",
-  "webDir": "public"
+  "webDir": "public",
+  "server": {
+    "url": "https://bid-and-play.onrender.com",
+    "cleartext": false
+  }
 }
