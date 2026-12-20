@@ -29,6 +29,22 @@ const expandedAuctionPools = {"series": ["Aşk Laftan Anlamaz", "Medcezir", "İ�
 Object.entries(expandedAuctionPools).forEach(([key, extra]) => { if (catalog[key]) catalog[key].items = [...new Set([...catalog[key].items, ...extra])]; });
 const emojiMap = {"Kısır":"🥗","Adana Kebap":"🍢","Mantı":"🥟","Suşi":"🍣","Lahmacun":"🫓","İskender":"🥙","Pizza":"🍕","Mercimek Çorbası":"🍲","Künefe":"🧀","Hamburger":"🍔","San Sebastian Cheesecake":"🍰","Baklava":"🥮","Tiramisu":"☕","Profiterol":"🍫","Kazandibi":"🍮","Magnolia":"🍓","Sufle":"🍫","Dondurma":"🍨","Trileçe":"🍮","Kablosuz kulaklık":"🎧","Mekanik klavye":"⌨️","Akıllı saat":"⌚","Taşınabilir SSD":"💾","Oyun kolu":"🎮","Monitör":"🖥️","Tablet":"📱","Powerbank":"🔋","Mikrofon":"🎙️","Webcam":"📷","Deniz manzaralı otel gecesi":"🏨","Uçak bileti":"✈️","Butik kahvaltı":"🥐","Spa paketi":"🧖","Müze kartı":"🎟️","Tekne turu":"⛵","Şehir içi ulaşım kartı":"🚇","Gurme akşam yemeği":"🍽️","Doğa yürüyüşü turu":"🥾","Konser bileti":"🎫","Mozzarella":"🧀","Taze fesleğen":"🌿","San Marzano domates":"🍅","Parmesan":"🧀","Mantar":"🍄","Siyah zeytin":"🫒","Sucuk":"🥓","Ananas":"🍍","Konserve mısır":"🌽","Aşırı acı sos":"🌶️","Dana smash köfte":"🥩","Cheddar":"🧀","Karamelize soğan":"🧅","Turşu":"🥒","Gevrek marul":"🥬","Özel burger sosu":"🥫","Çıtır bacon":"🥓","Olgun domates":"🍅","Fazla pişmiş köfte":"🥩","Bayat peynir":"🧀","Japon suşisi":"🍣","İtalyan risottosu":"🍚","Meksika tacosu":"🌮","Tayland pad thai":"🍜","Hint butter chicken":"🍛","İspanyol paellası":"🥘","Gürcü haçapurisi":"🧀","Kore bibimbap":"🍲","İngiliz jöleli yemeği":"🍮","İskandinav surströmming":"🐟","Moda":"🌊","Bebek":"⛵","Nişantaşı":"🛍️","Caddebostan":"🏖️","Etiler":"🏙️","Balat":"🏘️","Kadıköy":"🚋","Bağcılar":"🏢","Esenyurt":"🏗️","Sultangazi":"🌳","Ezel":"📺","Avrupa Yakası":"🏙️","Kurtlar Vadisi":"🕶️","Aşk-ı Memnu":"🥀","Behzat Ç.":"🚬","Leyla ile Mecnun":"🌙","Şahsiyet":"🎭","Yargı":"⚖️","İşler Güçler":"🎬","İkinci Bahar":"🌸","Ezel Bayraktar":"🕴️","Polat Alemdar":"🕶️","Süleyman Çakır":"🤵","Bihter Ziyagil":"🌹","Burhan Altıntop":"👔","Mecnun Çınar":"🌙","Yılmaz karakteri (İşler Güçler)":"🎥","Harun (Behzat Ç.)":"🕵️","Aslı (Avrupa Yakası)":"💼","İtalya":"🇮🇹","Yunanistan":"🇬🇷","Japonya":"🇯🇵","Maldivler":"🏝️","İsviçre":"🇨🇭","İspanya":"🇪🇸","Tayland":"🇹🇭","Hindistan":"🇮🇳","İzlanda":"🇮🇸","Fas":"🇲🇦","Goku (Dragon Ball)":"🐉","Naruto Uzumaki":"🍥","Monkey D. Luffy":"🏴‍☠️","Roronoa Zoro":"⚔️","Itachi Uchiha":"🐦‍⬛","Levi Ackerman":"🗡️","Satoru Gojo":"👁️","Eren Yeager":"🪽","Light Yagami":"📓","Vegeta":"💥","The Undertaker":"⚰️","John Cena":"🎺","Randy Orton":"🐍","Rey Mysterio":"🎭","Edge":"🔥","Roman Reigns":"👑","Triple H":"👑","The Rock":"💪","Shawn Michaels":"⭐","Batista":"💥","Attack on Titan":"🪽","Death Note":"📓","One Piece":"🏴‍☠️","Naruto: Shippuden":"🍥","Fullmetal Alchemist: Brotherhood":"⚗️","Hunter x Hunter":"🎣","Steins;Gate":"⌚","Demon Slayer":"⚔️","Cowboy Bebop":"🚀","Dragon Ball Z":"🐉","Joker (The Dark Knight)":"🃏","Darth Vader (Star Wars)":"🌑","Thanos (Marvel)":"💎","Hannibal Lecter":"🎭","Sauron (The Lord of the Rings)":"👁️","Madara Uchiha (Naruto)":"🔥","Sōsuke Aizen (Bleach)":"🌀","Frieza (Dragon Ball)":"👽","Griffith (Berserk)":"🦅","Lord Voldemort (Harry Potter)":"🐍"};
 let category = "food", items = [], turn = 0, balance = {A:20,B:20}, collections = {A:[],B:[]}, history = [], source = "demo";
+let pendingAuctionCategory = null;
+let auctionTiersByCategory = {};
+try { auctionTiersByCategory = JSON.parse(localStorage.getItem("bidplay_auction_tiers_by_category") || "{}"); } catch(e) { auctionTiersByCategory = {}; }
+function getCategoryTier(key){ return auctionTiersByCategory[key] || "mixed"; }
+function setCategoryTier(key,tier){ auctionTiersByCategory[key]=tier; try{localStorage.setItem("bidplay_auction_tiers_by_category",JSON.stringify(auctionTiersByCategory));}catch(e){} }
+function openAuctionPoolChooser(key){
+  pendingAuctionCategory=key;
+  const cfg=catalog[key];
+  $("auctionPoolTitle").textContent=cfg ? cfg.title+" · Havuzunu seç" : "İhale havuzunu seç";
+  $("auctionPoolDescription").textContent="Bu tercih yalnızca "+(cfg?.title||"bu kategori")+" için kaydedilir. Diğer ihalelerde farklı havuz seçebilirsin.";
+  const selected=getCategoryTier(key);
+  document.querySelectorAll('input[name="auctionPoolChoice"]').forEach(r=>r.checked=r.value===selected);
+  $("auctionPoolModal").classList.remove("hidden"); document.body.style.overflow="hidden";
+}
+function closeAuctionPoolChooser(){ $("auctionPoolModal").classList.add("hidden"); pendingAuctionCategory=null; if($("gameModal").classList.contains("hidden")) document.body.style.overflow=""; }
+
 const shuffle = a => [...a].sort(() => Math.random() - .5);
 function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2300)}
 function maxSpend(player){return balance[player]}
@@ -105,11 +121,11 @@ function render(){
   $("sourceLabel").textContent=source==="ai"?"✦ AI tarafından oluşturuldu":source==="fallback"?"✦ Hazır içerik havuzu (AI yedeği)":"✦ Demo içerik havuzu";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function startGame(key){
+async function startGame(key, chosenTier){
   category=key==="surprise"?shuffle(Object.keys(catalog))[0]:key;
   items=shuffle(catalog[category].items);source="demo";
-  const tier=$("auctionTier")?.value||sessionStorage.getItem("bidplay_auction_tier")||"mixed";
-  try{sessionStorage.setItem("bidplay_auction_tier",tier)}catch(e){}
+  const tier=chosenTier || getCategoryTier(category);
+  setCategoryTier(category,tier);
   const recentKey="bidplay_recent_auction_v1";
   let recent={};try{recent=JSON.parse(localStorage.getItem(recentKey)||"{}")}catch(e){recent={}}
   const recentItems=Array.isArray(recent[category])?recent[category]:[];
@@ -142,17 +158,21 @@ document.querySelectorAll("[data-category-back]").forEach(button=>button.addEven
   $("games").classList.add("hidden");$("partyGames").classList.add("hidden");$("gameCategories").classList.remove("hidden");
   $("gameCategories").scrollIntoView({behavior:"smooth",block:"start"});
 }));
-document.querySelectorAll(".game-card[data-category]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");startGame(card.dataset.category)}));
+document.querySelectorAll(".game-card[data-category]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");openAuctionPoolChooser(card.dataset.category)}));
+$("auctionPoolStart").addEventListener("click",()=>{if(!pendingAuctionCategory)return;const key=pendingAuctionCategory;const tier=document.querySelector('input[name="auctionPoolChoice"]:checked')?.value||"mixed";setCategoryTier(key,tier);closeAuctionPoolChooser();startGame(key,tier)});
+$("auctionPoolClose").addEventListener("click",closeAuctionPoolChooser);
+$("auctionPoolCancel").addEventListener("click",closeAuctionPoolChooser);
+$("auctionPoolModal").addEventListener("click",e=>{if(e.target===$("auctionPoolModal"))closeAuctionPoolChooser()});
 $("quickStart").addEventListener("click",()=>showCategory("auction"));
-$("surpriseStart").addEventListener("click",()=>startGame("surprise"));
+$("surpriseStart").addEventListener("click",()=>openAuctionPoolChooser(shuffle(Object.keys(catalog))[0]));
 $("closeModal").addEventListener("click",()=>{$("gameModal").classList.add("hidden");document.body.style.overflow=""});
 $("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){$("gameModal").classList.add("hidden");document.body.style.overflow=""}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("gameModal").classList.contains("hidden")){$("gameModal").classList.add("hidden");document.body.style.overflow=""}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("auctionPoolModal").classList.contains("hidden")){closeAuctionPoolChooser();return;}if(e.key==="Escape"&&!$("gameModal").classList.contains("hidden")){$("gameModal").classList.add("hidden");document.body.style.overflow=""}});
 $("minusPrice").addEventListener("click",()=>setPrice(price()-1));$("plusPrice").addEventListener("click",()=>setPrice(price()+1));
 $("priceInput").addEventListener("input",()=>{const n=Number($("priceInput").value);if(n>20)$("priceInput").value=20;render()});
 $("priceInput").addEventListener("blur",()=>setPrice(price()));
 $("sellA").addEventListener("click",()=>sell("A"));$("sellB").addEventListener("click",()=>sell("B"));
 $("freeA")?.addEventListener("click",()=>giveFree("A"));$("freeB")?.addEventListener("click",()=>giveFree("B"));
 $("historyToggle").addEventListener("click",()=>$("historyList").classList.toggle("hidden"));
-$("resetGame").addEventListener("click",async()=>{const tier=$("auctionTier")?.value||sessionStorage.getItem("bidplay_auction_tier")||"mixed";turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];items=shuffle(catalog[category].items);source="demo";try{const r=await fetch("/api/generate-auction",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,tier,recentItems:[]})});if(r.ok){const data=await r.json();if(Array.isArray(data.items)&&data.items.length===10){items=data.items;source=data.source||"curated"}}}catch(e){}setPrice(1);render();showToast("Oyun seçtiğin havuzla sıfırlandı.")});
+$("resetGame").addEventListener("click",async()=>{const tier=getCategoryTier(category);turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];items=shuffle(catalog[category].items);source="demo";try{const r=await fetch("/api/generate-auction",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,tier,recentItems:[]})});if(r.ok){const data=await r.json();if(Array.isArray(data.items)&&data.items.length===10){items=data.items;source=data.source||"curated"}}}catch(e){}setPrice(1);render();showToast("Oyun seçtiğin havuzla sıfırlandı.")});
 $("newGame").addEventListener("click",()=>startGame(category));

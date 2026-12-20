@@ -151,3 +151,16 @@ button,.outline,.game-card,.category-card{cursor:pointer;-webkit-tap-highlight-c
 .auction-pool-setup p{margin:9px 0 0;color:#bdb5d1;font-size:13px;line-height:1.5}
 .auction-category-step{display:flex;align-items:center;gap:10px;margin:10px 0 15px;color:#f7f3ff;font-size:17px;font-weight:800}
 .auction-category-step span{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border-radius:8px;background:#3b2b59;color:#d8c5ff;font-size:10px;letter-spacing:.12em}
+
+/* Category-specific auction pool chooser */
+.auction-pool-modal{max-width:560px}
+.auction-pool-options{display:grid;gap:10px;margin:22px 0}
+.auction-pool-option{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border:1px solid #403654;border-radius:14px;background:linear-gradient(145deg,#211b35,#1a2935);cursor:pointer;transition:border-color .18s,background .18s}
+.auction-pool-option:has(input:checked){border-color:#b47cff;background:linear-gradient(145deg,#382653,#203b45);box-shadow:0 0 0 1px #b47cff33}
+.auction-pool-option input{margin:3px 0 0;accent-color:#b47cff;width:17px;height:17px;flex:none}
+.auction-pool-option span{display:grid;gap:5px}
+.auction-pool-option b{font-size:14px;color:#fff}
+.auction-pool-option small{font-size:11px;line-height:1.5;color:#bdb5d1}
+.auction-pool-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:18px}
+.auction-pool-actions .primary,.auction-pool-actions .outline{padding:12px 16px}
+@media(max-width:600px){.auction-pool-actions{flex-direction:column-reverse}.auction-pool-actions button{width:100%}.auction-pool-option{padding:13px}}

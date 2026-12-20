@@ -53,17 +53,7 @@
         </div>
       </section>
       <section class="section games-section category-view hidden" id="games">
-        <div class="section-heading"><div><button class="category-back" data-category-back>← Kategorilere dön</button><div class="eyebrow">İHALE OYUNLARI</div><h2>Önce havuzunu seç</h2><p>Havuzu belirle, ardından oynamak istediğin ihale kategorisine bas.</p></div><span class="count-label">22 İHALE MODU <b>✦</b></span></div>
-        <div class="auction-pool-setup" aria-label="İhale havuzu seçimi">
-          <label class="auction-tier-label" for="auctionTier">1. ADIM · İHALE HAVUZU</label>
-          <select id="auctionTier" class="party-input auction-tier">
-            <option value="mixed" selected>Karışık Efsaneler · Popüler + keşif + sürpriz</option>
-            <option value="popular">Efsaneler · Herkesin bildiği seçenekler</option>
-            <option value="discovery">Keşif · Daha az bilinen seçenekler</option>
-          </select>
-          <p>Seçtiğin havuz, aşağıdan açacağın tüm ihale kategorilerinde kullanılacak.</p>
-        </div>
-        <div class="auction-category-step"><span>2. ADIM</span> Hangi kategoriyi oynuyoruz?</div>
+        <div class="section-heading"><div><button class="category-back" data-category-back>← Kategorilere dön</button><div class="eyebrow">İHALE OYUNLARI</div><h2>İhale kategorini seç.</h2><p>Önce kategoriye tıkla, ardından yalnızca o ihale için havuzunu belirle.</p></div><span class="count-label">22 İHALE MODU <b>✦</b></span></div>
         <div class="game-grid">
           <button class="game-card selected" data-category="food"><span class="card-topline"><span class="game-icon">🥘</span><span class="game-index">01</span></span><strong>Yemek İhalesi</strong><small>En sevilen yemekleri koleksiyonuna kat.</small><span class="game-bottom"><span>10 ürün <i>·</i> 2 oyuncu</span><b>↗</b></span></button>
           <button class="game-card" data-category="dessert"><span class="card-topline"><span class="game-icon">🍰</span><span class="game-index">02</span></span><strong>Tatlı İhalesi</strong><small>Tatlı rekabetin en keyifli hâli.</small><span class="game-bottom"><span>10 ürün <i>·</i> 2 oyuncu</span><b>↗</b></span></button>
@@ -116,6 +106,19 @@
       <section class="bottom-banner"><div><span class="banner-kicker">HAZIR MISIN?</span><h2>İlk teklif senden gelsin.</h2><p>Arkadaşını yanına çağır. Rekabet başlasın.</p></div><button class="primary primary-light" id="quickStartBottom">Hemen oyna <span>↗</span></button></section>
       <footer><a class="brand" href="#top"><span class="brand-mark"><span>B</span><i>+</i></span><span class="brand-word">bid<span>&</span>play</span></a><span>Arkadaşlık biraz rekabet ister.</span><span>© 2026 BID & PLAY</span></footer>
     </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="auctionPoolModal">
+    <section class="game-modal auction-pool-modal" role="dialog" aria-modal="true" aria-labelledby="auctionPoolTitle">
+      <button class="close-modal" id="auctionPoolClose" aria-label="Kapat">×</button>
+      <div class="modal-head"><div class="eyebrow">BID & PLAY <span>/</span> İHALE AYARLARI</div><h2 id="auctionPoolTitle">Havuzunu seç</h2><p id="auctionPoolDescription">Bu seçim yalnızca açacağın ihale kategorisinde kullanılacak.</p></div>
+      <div class="auction-pool-options">
+        <label class="auction-pool-option"><input type="radio" name="auctionPoolChoice" value="mixed" checked><span><b>Karışık Efsaneler</b><small>Popüler seçenekler, keşifler ve sürprizler bir arada.</small></span></label>
+        <label class="auction-pool-option"><input type="radio" name="auctionPoolChoice" value="popular"><span><b>Efsaneler</b><small>Herkesin daha çok tanıdığı, popüler seçenekler.</small></span></label>
+        <label class="auction-pool-option"><input type="radio" name="auctionPoolChoice" value="discovery"><span><b>Keşif</b><small>Daha az bilinen, farklı ve şaşırtıcı seçenekler.</small></span></label>
+      </div>
+      <div class="auction-pool-actions"><button class="outline" id="auctionPoolCancel">Vazgeç</button><button class="primary" id="auctionPoolStart">Bu havuzla başla ↗</button></div>
+    </section>
   </div>
 
   <div class="modal-backdrop hidden" id="gameModal">
