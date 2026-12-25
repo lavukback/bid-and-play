@@ -67,7 +67,7 @@
     series:{label:"Dizi karakterleri",people:["Walter White","Jesse Pinkman","Saul Goodman","Sherlock Holmes","Thomas Shelby","Michael Scott","Jon Snow","Tyrion Lannister","Eleven","Dexter Morgan","Ezel Bayraktar","Polat Alemdar","Behzat Ç.","Mecnun Çınar","Bihter Ziyagil","Burhan Altıntop"]},
     heroes:{label:"Süper kahramanlar",people:["Spider-Man","Batman","Superman","Wonder Woman","Iron Man","Thor","Hulk","Black Panther","Wolverine","Deadpool","Doctor Strange","Captain America","Flash","Aquaman","Green Lantern","Scarlet Witch"]},
     celebs:{label:"Ünlüler",people:["Tarkan","Cem Yılmaz","Şahan Gökbakar","Hadise","Beyoncé","Taylor Swift","Rihanna","Eminem","Barış Manço","Ajda Pekkan","Acun Ilıcalı","Kenan İmirzalıoğlu","Kıvanç Tatlıtuğ","Seda Sayan"]},
-    mixed:{label:"Karışık evren",people:["Lionel Messi","Naruto","Darth Vader","Tarkan","Batman","Walter White","Goku","Cem Yılmaz","Spider-Man","Jack Sparrow","Taylor Swift","Luffy","John Wick","Şahan Gökbakar"]}
+    mixed:{label:"Karışık evren",people:["Lionel Messi","Dwayne Johnson","Darth Vader","Tarkan","Batman","Walter White","Hermione Granger","Cem Yılmaz","Spider-Man","Jack Sparrow","Taylor Swift","Michael Jordan","John Wick","Şahan Gökbakar"]}
   };
 
   // Genişletilmiş, oturum içinde tekrarsız seçim havuzları
@@ -101,7 +101,7 @@
   const storyStarts = [
     "Kapıyı açtığımda karşımda yıllardır görmediğim biri duruyordu…","Telefonuma gelen mesaj sadece üç kelimeydi: Sakın eve dönme…","Asansör on üçüncü katta durdu, oysa binada on iki kat vardı…","Masadaki eski fotoğrafta arkamda duran kişi her gece biraz daha yaklaşıyordu…","Uçağa bindiğimde koltuğumda başka birinin adı yazıyordu…","Kasabanın bütün saatleri aynı anda durduğunda sadece benim saatim ilerliyordu…","Bir sabah uyandım ve herkes beni tanıyordu; ben ise kimseyi tanımıyordum…","Sahilde bulduğum şişenin içinden kendi el yazımla yazılmış bir not çıktı…","Yeni taşındığımız evde duvarın içinden her gece aynı şarkı geliyordu…","Garson hesabı getirdiğinde masada bizim sipariş etmediğimiz bir yemek vardı…","Tren istasyona geldi ama kapılar açıldığında içeride kimse yoktu…","Arkadaş grubumuza eklenen yeni kişi, henüz yaşanmamış anılarımızı anlatıyordu…","Bir sabah bütün şehirdeki tabelalarda sadece benim adım yazıyordu…","Kütüphaneden aldığım kitabın son sayfasında yarın başıma gelecekler yazıyordu…","Gece yarısı kapı üç kez çaldı. Dürbünden baktığımda koridor bomboştu…","Eski bilgisayarı açtığımda masaüstünde bugün çekilmiş bir fotoğraf buldum…","Tatil için tuttuğumuz evin anahtarı kapıyı değil, bodrumdaki gizli bir kapıyı açtı…","Herkes aynı rüyayı gördüğünü söyleyince bunun tesadüf olmadığını anladık…","Otobüste yanıma oturan kişi ineceğim durağı benden önce söyledi…","Kutunun üzerindeki etikette yalnızca şu yazıyordu: Bunu sakın açma…"
   ];
-  const whoAmI = `Atatürk|Barış Manço|Tarkan|Şener Şen|Kemal Sunal|Cem Yılmaz|Ajda Pekkan|Sezen Aksu|Acun Ilıcalı|Hadise|Kıvanç Tatlıtuğ|Beren Saat|Kenan İmirzalıoğlu|Arda Güler|Lionel Messi|Cristiano Ronaldo|Neymar|Michael Jackson|Taylor Swift|Beyoncé|Rihanna|Eminem|Keanu Reeves|Leonardo DiCaprio|Tom Cruise|Brad Pitt|Jackie Chan|Dwayne Johnson|Harry Potter|Darth Vader|Spider-Man|Batman|Superman|Joker|Iron Man|Thor|Hulk|Shrek|Elsa|Mario|Pikachu|Naruto|Goku|Luffy|Saitama|Sherlock Holmes|Walter White|Wednesday Addams|Jack Sparrow|James Bond|Cleopatra|Albert Einstein|Napoleon|William Shakespeare|Frida Kahlo|Van Gogh|Mozart|Kaptan Amerika|Wonder Woman|Yoda|Homer Simpson|Mr. Bean|Barbie|Ken|Wolverine|Deadpool|SüngerBob|Scooby-Doo|Mickey Mouse|Simba|Gandalf|Hermione Granger|Dumbledore|Katniss Everdeen|John Wick|Rocky Balboa|Indiana Jones|Optimus Prime|Buzz Lightyear|Woody|Mufasa|Pablo Picasso|Marie Curie|Nikola Tesla|Stephen Hawking|Usain Bolt|Michael Jordan|Kobe Bryant|Muhammad Ali|Serena Williams|Roger Federer|Rafael Nadal|Zinedine Zidane|Ronaldinho|Pelé|Maradona`.split('|');
+  const whoAmI = `Atatürk|Barış Manço|Tarkan|Şener Şen|Kemal Sunal|Cem Yılmaz|Ajda Pekkan|Sezen Aksu|Acun Ilıcalı|Hadise|Kıvanç Tatlıtuğ|Beren Saat|Kenan İmirzalıoğlu|Arda Güler|Lionel Messi|Cristiano Ronaldo|Neymar|Michael Jackson|Taylor Swift|Beyoncé|Rihanna|Eminem|Keanu Reeves|Leonardo DiCaprio|Tom Cruise|Brad Pitt|Jackie Chan|Dwayne Johnson|Harry Potter|Darth Vader|Spider-Man|Batman|Superman|Joker|Iron Man|Thor|Hulk|Shrek|Elsa|Mario|Sherlock Holmes|Walter White|Wednesday Addams|Jack Sparrow|James Bond|Cleopatra|Albert Einstein|Napoleon|William Shakespeare|Frida Kahlo|Van Gogh|Mozart|Kaptan Amerika|Wonder Woman|Yoda|Homer Simpson|Mr. Bean|Barbie|Ken|Wolverine|Deadpool|SüngerBob|Scooby-Doo|Mickey Mouse|Simba|Gandalf|Hermione Granger|Dumbledore|Katniss Everdeen|John Wick|Rocky Balboa|Indiana Jones|Optimus Prime|Buzz Lightyear|Woody|Mufasa|Pablo Picasso|Marie Curie|Nikola Tesla|Stephen Hawking|Usain Bolt|Michael Jordan|Kobe Bryant|Muhammad Ali|Serena Williams|Roger Federer|Rafael Nadal|Zinedine Zidane|Ronaldinho|Pelé|Maradona`.split('|');
   const dares = [
     "Gruptan birini seç ve onu 20 saniye boyunca bir film fragmanı anlatır gibi tanıt.","Bir hayvan seç; diğerleri tahmin edene kadar onu konuşmadan canlandır.","Son kullandığın emojiyi yüz ifadenle canlandır.","Bir şarkıyı sadece mırıldan; grup şarkıyı bulsun.","Yanındaki kişiye 15 saniyelik abartılı bir ödül konuşması yap.","Bir dakika boyunca haber spikeri gibi konuş.","Seçilen bir kelimeyi kullanmadan 30 saniye sohbet et.","Gruptan birinin yürüyüşünü kırmadan taklit et; kim olduğunu bulsunlar.","Bir nesneyi reklamını yapar gibi 20 saniyede satmaya çalış.","Alfabenin seçilen harfiyle başlayan 5 kelimeyi 10 saniyede söyle.","Bir çizgi film karakterinin sesini taklit et.","Gözlerin kapalıyken masadaki güvenli bir nesneyi dokunarak tahmin et.","Bir arkadaşına komik ama nazik bir lakap bul ve nedenini açıkla.","30 saniye boyunca sadece sorularla konuş.","Bir ünlüyü canlandır; grup kim olduğunu bulsun.","Bir atasözünü kelimeleri kullanmadan anlat.","En sevdiğin filmi 3 kelimeyle tarif et; grup tahmin etsin.","Bir dakika boyunca her cümlene 'Sayın seyirciler' diye başla.","Gruptaki herkese tek kelimelik, olumlu bir iltifat et.","Bir spor müsabakasını radyo anlatıcısı gibi anlat.","Bir nesneye dramatik bir ayrılık konuşması yap.","10 saniyede 5 şehir say.","Bir şarkının nakaratını opera sanatçısı gibi söyle.","Bir dakika boyunca görünmez bir telefonla çok önemli bir görüşme yap.","Bir yemek tarifini aksiyon filmi sahnesi gibi anlat.","Bir kelime seç; grup o kelimeyi güldürmeden söylemeni engellemeye çalışsın.","Bir masal karakteri gibi kendini tanıt.","Gruptan birinin seçtiği duyguyu sadece yüz ifadelerinle göster.","Bir ürün için 15 saniyelik komik reklam çek.","Kendi hayatının filmine bir isim koy ve afiş sloganını söyle.","Bir dakika boyunca kafiyeli cümlelerle konuşmayı dene.","Bir futbol golünü ağır çekim spiker anlatımıyla canlandır.","Bir hayali yemek programının sunucusu ol ve masadaki bir şeyi tanıt.","Üç farklı duygu ile 'Bugün hava çok güzel' cümlesini söyle.","Grubun seçtiği bir kelimeyle anında kısa bir hikâye uydur.","Bir dedektif gibi odadaki bir nesne hakkında üç ipucu ver."
   ];
@@ -117,6 +117,8 @@
     mixed:`Pelé|Maradona|Johan Cruyff|Hakan Çalhanoğlu|Tarkan|Sezen Aksu|Cem Yılmaz|Ata Demirer|Şahan Gökbakar|Haluk Bilginer|Şener Şen|Kıvanç Tatlıtuğ|Beren Saat|Aras Bulut İynemli|Ezel Bayraktar|Süleyman Çakır|Thomas Shelby|Walter White|Sherlock Holmes|Wednesday Addams|Eleven|Daenerys Targaryen|Jon Snow|Darth Vader|Luke Skywalker|Yoda|Spider-Man|Batman|Joker|Iron Man|Thor|Wolverine|Deadpool|Wonder Woman|Superman|Goku|Vegeta|Naruto|Sasuke|Luffy|Zoro|Gojo|Saitama|Pikachu|Mario|Shrek|Elsa|Jack Sparrow|John Wick|James Bond|Indiana Jones|Harry Potter|Hermione Granger|Gandalf|Frodo|Barbie|Ken|Taylor Swift|Beyoncé|Rihanna|Keanu Reeves|Leonardo DiCaprio|Tom Cruise|Brad Pitt|Jackie Chan|Mr. Bean|Albert Einstein|Cleopatra|Atatürk|Napoleon|Van Gogh|Mozart|Michael Jordan|Muhammad Ali|Serena Williams|Cristiano Ronaldo|Lionel Messi|Neymar|Arda Güler`.split('|')
   };
   Object.entries(rosterExtra).forEach(([mode,people])=>{rosterModes[mode].people.push(...people.filter(x=>!rosterModes[mode].people.includes(x)));});
+  const animeRosterNames=new Set([...rosterModes.anime.people,"Pikachu"]);
+  rosterModes.mixed.people=rosterModes.mixed.people.filter(person=>!animeRosterNames.has(person));
 
   const newGameInfo = {
     mystery:{title:'Evet / Hayır Gizemleri',emoji:'🕯️',desc:'Sunucu kısa ve tuhaf bir olayın arkasındaki gerçeği bilir. Diğer oyuncular yalnızca evet/hayır soruları sorarak hikâyenin tamamını çözmeye çalışır. Sunucu “Evet”, “Hayır”, “İlgisiz” veya “Yaklaştın” yanıtlarını verir.',how:'Hikâyeyi yüksek sesle okuyun. Oyuncular sırayla soru sorsun. Çözüm yalnızca sunucu ekranında kalır; istenirse ipucu açılır. Grup çözümü bulduğunda cevabı gösterin.',players:'2–10 kişi · 5–20 dakika'},
@@ -207,13 +209,13 @@
     ['Gitar','Balık','Kilit','Şemsiye','Mantar','Kamera','Kule','Elma','Tarak','Roket','Kitap','Kelebek','Saat','Çekiç','Dürbün'],
     ['Piyano','Kaktüs','Çadır','Muz','Denizaltı','Kupa','Kuş','Anahtar','Balon','Köprü','Fırça','Yıldız','Valiz','Mikrofon','Lamba']
   ];
-  const state={game:"",players:[],round:0,score:{},used:[],story:[],current:null,mode:"",roster:[],selectedRoster:[],picks:[],revealed:false,quickTimer:null,quickSeconds:10};
+  const state={game:"",players:[],round:0,roundLimit:5,score:{},used:[],story:[],current:null,mode:"",roster:[],selectedRoster:[],picks:[],revealed:false,finished:false,quickTimer:null,memoryTimer:null,quickSeconds:10};
   let namePool=[];
   function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
   function escape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function open(game){state.game=game;state.round=0;state.used=[];state.story=[];state.revealed=false;state.picks=[];state.selectedRoster=[];$("partySetup").classList.remove('hidden');$("partyPlay").classList.add('hidden');$("partyModal").classList.remove('hidden');document.body.style.overflow='hidden';
     const titles={mystery:"Evet / Hayır Gizemleri",spy:"Casus Kim?",artist:"Sahte Ressam",memory:"Hafızanı Test Et",sonkarar:"Son Karar",dream:"Rüya Kadro",court:"Mahkeme",liar:"Kim Yalan Söylüyor?",side:"Tarafını Seç",group:"Grubun Kararı",story:"Hikâyeyi Tamamla",estimate:"Yaklaş Bakalım",names:"Karışık İsimler",whoami:"Ben Kimim?",dare:"Meydan Oku",wheel:"Rastgele Kader Çarkı",quick:"Hızlı Cevap",know:"Bizi Ne Kadar Tanıyorsun?"};
-    $("partyTitle").textContent=titles[game];$("partySubtitle").textContent=newGameInfo[game]?.players || (game==='dream'?'Kadro modunu seç, oyuncular sırayla seçim yapsın.':'Tek telefon · Sunucu yönetir · Herkes birlikte oynar');
+    $("partyTitle").textContent=titles[game];$("partyRoundLimitField").classList.toggle("hidden",game==="dream");$("partyRoundLimit").classList.toggle("hidden",game==="dream");$("partySubtitle").textContent=newGameInfo[game]?.players || (game==='dream'?'Kadro modunu seç, oyuncular sırayla seçim yapsın.':'Tek telefon · Sunucu yönetir · Herkes birlikte oynar');
     const intro=newGameInfo[game]||otherGameInfo[game];$('partyIntro').innerHTML=intro?`<div class="party-intro-title">${intro.emoji} Nasıl oynanır?</div><p>${intro.desc}</p><div class="party-intro-how"><b>Oyun akışı</b><br>${intro.how}</div>`:'';
     const extra=$("partyExtraSetup");extra.innerHTML='';
     if(game==='dream')extra.innerHTML=`<label class="setup-label" for="rosterMode">Kadro modu</label><select id="rosterMode" class="party-input">${Object.entries(rosterModes).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('')}</select><p class="party-note">Her oyuncu sırayla 5 kişilik kadrosunu kurar. Finalde grup kadroları birlikte değerlendirir.</p>`;
@@ -225,20 +227,67 @@
   }
   function start(){
     const players=$("partyPlayers").value.split(',').map(x=>x.trim()).filter(Boolean);
-    if(players.length<2||players.length>10){alert('Lütfen 2 ile 10 arasında oyuncu adı gir.');return}if((state.game==='spy'||state.game==='artist')&&players.length<3){alert('Bu oyun için en az 3 oyuncu gerekli.');return}
-    state.players=players;state.score={};state.spyRoles={};state.artistRoles={};state.currentMemory=null;players.forEach(p=>state.score[p]=0);state.round=0;state.used=[];state.story=[];state.picks=[];state.revealed=false;state.selectedRoster=[];
+    if(players.length<2||players.length>10){alert('Lütfen 2 ile 10 arasında oyuncu adı gir.');return}
+    const minimumThree=['court','liar','group','spy','artist'].includes(state.game);
+    if(minimumThree&&players.length<3){alert('Bu oyun için en az 3 oyuncu gerekli.');return}
+    const uniqueNames=new Set(players.map(name=>name.toLocaleLowerCase('tr-TR')));
+    if(uniqueNames.size!==players.length){alert('Her oyuncu için farklı bir isim yaz.');return}
+    state.players=players;state.score={};state.spyRoles={};state.artistRoles={};state.currentMemory=null;players.forEach(p=>state.score[p]=0);state.round=0;state.roundLimit=Number($("partyRoundLimit").value)||5;state.used=[];state.story=[];state.picks=[];state.revealed=false;state.finished=false;state.selectedRoster=[];
     if(state.game==='dream'){const mode=$("rosterMode").value;state.mode=mode;state.roster=shuffle([...new Set(rosterModes[mode].people)]);state.picks=players.map(()=>[])}
-    if(state.game==='names'){const c=$("nameCategory").value;namePool=shuffle(prompts.names.filter(x=>c==='all'||x.category===c));}
-    $("partySetup").classList.add('hidden');$("partyPlay").classList.remove('hidden');next(true);
+    if(state.game==='names'){const c=$("nameCategory").value;namePool=shuffle(prompts.names.filter(x=>c==='all'?x.category!=='Anime karakterleri':x.category===c));}
+    $("partySetup").classList.add('hidden');$("partyPlay").classList.remove('hidden');updatePartyPlayers();next(true);
   }
   function pickUnused(arr){const available=arr.map((x,i)=>({x,i})).filter(o=>!state.used.includes(o.i));if(!available.length)state.used=[];const pool=arr.map((x,i)=>({x,i})).filter(o=>!state.used.includes(o.i));const v=pool[Math.floor(Math.random()*pool.length)];state.used.push(v.i);return v.x}
-  function scramble(name,difficulty){let chars=[...name.toLocaleUpperCase('tr-TR')].filter(c=>/[A-ZÇĞİÖŞÜ]/.test(c));if(difficulty==='easy'){chars=chars.sort(()=>Math.random()-.5)}else if(difficulty==='medium'){chars=chars.sort(()=>Math.random()-.5)}else{chars=chars.sort(()=>Math.random()-.5)}let result=chars.join('');if(result===name.replace(/\s/g,'').toLocaleUpperCase('tr-TR'))result=chars.reverse().join('');return result}
+  function scramble(name,difficulty){
+    const original=[...name.toLocaleUpperCase('tr-TR')].filter(c=>/[A-ZÇĞİÖŞÜ]/.test(c));
+    if(original.length<2)return original.join('');
+    const chars=[...original];
+    const rounds=difficulty==='easy'?Math.max(1,Math.floor(chars.length*.25)):difficulty==='hard'?chars.length*2:Math.max(2,Math.floor(chars.length*.8));
+    for(let i=0;i<rounds;i++){const a=Math.floor(Math.random()*chars.length),b=Math.floor(Math.random()*chars.length);[chars[a],chars[b]]=[chars[b],chars[a]];}
+    if(chars.join('')===original.join(''))chars.push(chars.shift());
+    return chars.join('');
+  }
   function setPrompt(emoji,kicker,prompt,hint=''){$("partyEmoji").textContent=emoji;$('partyKicker').textContent=kicker;$('partyPrompt').textContent=prompt;$('partyHint').textContent=hint}
-  function scoreBoard(){return `<div class="party-dynamic-card"><h4>PUAN TABLOSU</h4>${state.players.map(p=>`<div class="party-player-row"><b>${escape(p)}</b><span>${state.score[p]||0} puan</span><span><button data-score="${escape(p)}" data-delta="1">+1</button> <button data-score="${escape(p)}" data-delta="-1">−1</button></span></div>`).join('')}</div>`}
+  function updatePartyPlayers(activePlayer=""){
+    $("partyPlayerChips").innerHTML=state.players.map(player=>`<span class="party-player-chip${player===activePlayer?' is-current':''}">${escape(player)}</span>`).join('');
+  }
+  function updateScoreDisplay(player){
+    $('partyDynamic').querySelectorAll('[data-score]').forEach(button=>{
+      if(button.dataset.score===player){
+        const label=button.closest('.party-player-row')?.querySelector('span');
+        if(label)label.textContent=`${state.score[player]||0} puan`;
+      }
+    });
+  }
+  function scoreBoard(){return `<div class="party-dynamic-card party-score-card"><h4>PUAN TABLOSU</h4><p class="party-note">Tur kazananına +1 verin. Grupta puansız oynamayı seçebilirsiniz.</p>${state.players.map(p=>`<div class="party-player-row"><b>${escape(p)}</b><span>${state.score[p]||0} puan</span><span><button data-score="${escape(p)}" data-delta="1" aria-label="${escape(p)} oyuncusuna bir puan ekle">+1</button> <button data-score="${escape(p)}" data-delta="-1" aria-label="${escape(p)} oyuncusundan bir puan çıkar">−1</button></span></div>`).join('')}</div>`}
+  function finishGame(){
+    if(state.quickTimer){clearInterval(state.quickTimer);state.quickTimer=null;}
+    if(state.memoryTimer){clearInterval(state.memoryTimer);state.memoryTimer=null;}
+    state.finished=true;
+    const ranked=state.players.map(player=>({player,score:state.score[player]||0})).sort((a,b)=>b.score-a.score);
+    const hasScore=ranked.some(row=>row.score>0);
+    const leaders=hasScore?ranked.filter(row=>row.score===ranked[0].score).map(row=>row.player):[];
+    const headline=!hasScore?'Bu oturumda puan kaydedilmedi.':leaders.length===1?`Kazanan: ${leaders[0]}`:`Berabere: ${leaders.join(', ')}`;
+    setPrompt('🏆','OTURUM TAMAMLANDI',headline,hasScore?'Skorları birlikte gözden geçirin veya aynı oyunu yeniden başlatın.':'İsterseniz aynı oyunu yeniden başlatıp tur kazananlarına puan ekleyin.');
+    $('partyRound').textContent=`${state.round} TUR TAMAMLANDI`;$('partyModeLabel').textContent='SONUÇ';
+    $('partyDynamic').innerHTML=`<div class="party-dynamic-card party-final-card"><h4>SONUÇ TABLOSU</h4>${ranked.map((row,index)=>`<div class="party-final-row${hasScore&&row.score===ranked[0].score?' is-winner':''}"><span>${index+1}</span><b>${escape(row.player)}</b><strong>${row.score} puan</strong></div>`).join('')}</div>`;
+    $('partyNext').textContent='Aynı oyunu yeniden başlat ↻';updatePartyPlayers();
+  }
+  function finishDreamGame(){
+    state.finished=true;
+    setPrompt('🏆','RÜYA KADROLAR TAMAMLANDI','Kadrolar hazır!','Kadroları karşılaştırın; bu modda kazananı masa birlikte belirler.');
+    $('partyRound').textContent='KADROLAR TAMAMLANDI';$('partyModeLabel').textContent='FİNAL';
+    $('partyDynamic').innerHTML=`<div class="party-dynamic-card party-final-card"><h4>TAMAMLANAN KADROLAR</h4>${state.players.map((player,index)=>`<div class="party-roster-row"><b>${escape(player)}</b><span>${state.picks[index].map(escape).join(' · ')}</span></div>`).join('')}<p class="party-note">Her oyuncu 5 isim seçti. Favori kadroyu oylayın veya yeni bir kadro kurun.</p></div>`;
+    $('partyNext').textContent='Yeni kadro kur ↻';updatePartyPlayers();
+  }
   function next(initial=false){
     if(state.quickTimer){clearInterval(state.quickTimer);state.quickTimer=null;}
-    state.round++;state.revealed=false;let html='';const g=state.game;
-    $('partyRound').textContent=`TUR ${state.round}`;$('partyModeLabel').textContent='SUNUCU EKRANI';$('partyNext').textContent='Sonraki tur →';
+    if(state.memoryTimer){clearInterval(state.memoryTimer);state.memoryTimer=null;}
+    const g=state.game;
+    if(!initial&&g==='dream'&&state.players.length&&state.players.every((player,index)=>state.picks[index]?.length>=5)){finishDreamGame();return;}
+    if(!initial&&g!=='dream'&&state.round>=state.roundLimit){finishGame();return;}
+    state.round++;state.revealed=false;let html='';
+    $('partyRound').textContent=g==='dream'?`SEÇİM ${state.round}`:`TUR ${state.round} / ${state.roundLimit}`;$('partyModeLabel').textContent='TELEFON SUNUCUSU';$('partyNext').textContent='Sonraki tur →';
     if(g==='mystery'){
       const story=pickUnused(mysteryStories);state.currentMystery=story;
       setPrompt('🕯️','GİZEM DOSYASI',story[0],'Oyuncular yalnızca evet/hayır soruları sorsun. Sunucu aşağıdaki hızlı cevapları kullanabilir.');
@@ -253,7 +302,7 @@
       html=`<div class="party-dynamic-card"><h4>GİZLİ KELİMELER — TELEFONU SIRAYLA GÖSTER</h4>${state.players.map((p,i)=>`<div class="party-player-row party-secret-row"><b>${escape(p)}</b><button data-artist-show="${i}">Kelimeyi göster</button><button data-artist-hide="${i}" class="party-action hidden">Gizle</button><span id="artistState${i}" class="party-result hidden"></span></div>`).join('')}<p class="party-note">Herkes sırayla kâğıda bir çizgi eklesin. Çizim bitince sahte ressamı oylayın. Sahte ressam kelimeyi doğru tahmin ederse kazanır.</p><button class="party-action" id="artistReveal">Tur sonunda kelimeyi ve sahte ressamı göster</button><div id="artistResult" class="party-result hidden">Kelime: ${escape(word)} · Sahte ressam: ${escape(state.players[fakerIndex])}</div></div>`;
     } else if(g==='memory'){
       const set=pickUnused(memorySets);state.currentMemory=set;const seconds=Number($('memorySeconds')?.value||15);
-      setPrompt('🧠','HAFIZA TURU','15 nesneyi aklında tut!','Listeyi incelemek için aşağıdaki alana bak. Süre bitince gizleyip hatırladıklarınızı söyleyin.');
+      setPrompt('🧠','HAFIZA TURU',`${set.length} nesneyi aklında tut!`,'Listeyi incelemek için aşağıdaki alana bak. Süre bitince gizleyip hatırladıklarınızı söyleyin.');
       html=`<div class="party-dynamic-card"><h4>HAFIZA LİSTESİ</h4><div class="party-memory-list" id="memoryList">${set.map((x,i)=>`<span>${i+1}. ${escape(x)}</span>`).join('')}</div><div class="party-memory-timer" id="memoryTimer">${seconds}</div><button class="party-action" id="memoryStart">${seconds} saniyeyi başlat</button><button class="party-action" id="memoryHide">Listeyi şimdi gizle</button><button class="party-action" id="memoryReveal">Cevap listesini göster</button><div id="memoryAnswer" class="party-result hidden">${set.map((x,i)=>`${i+1}. ${escape(x)}`).join(' · ')}</div><p class="party-note">Listeyi gizledikten sonra herkes hatırladığı nesneleri söylesin. Sunucu doğru cevapları sayıp puan tablosuna ekleyebilir.</p></div>${scoreBoard()}`;
     } else if(g==='sonkarar'||g==='side'||g==='group'){
       const arr=g==='sonkarar'?prompts.sonkarar:g==='side'?prompts.side:prompts.group;setPrompt(g==='group'?'🙋':'🔀',g==='group'?'GRUP OYLAMASI':g==='side'?'İKİ SEÇENEK':'SON KARAR',pickUnused(arr),g==='group'?'Herkes bir kişiyi veya cevabı söylesin. Grupça karar verin.': 'Herkes sırayla seçimini söylesin ve nedenini anlatsın.');
@@ -299,17 +348,19 @@
     } else if(g==='names'){
       const diff=$('nameDifficulty').value;let pool=namePool;if(diff==='easy')pool=pool.filter(x=>x.name.length<=14);if(diff==='hard')pool=pool.filter(x=>x.name.length>=12);if(!pool.length)pool=namePool;
       const entry=pickUnused(pool);state.current=entry;const parts=entry.name.trim().split(/\s+/);const scrambledName=parts.map(part=>scramble(part,diff)).join('   ');setPrompt('🔤',entry.category.toLocaleUpperCase('tr-TR'),scrambledName,'Ad ve soyad ayrı ayrı karıştırıldı. Her kelimenin harfleri kendi içinde karışık. Doğru cevabı bilen oyuncuya 1 puan ver.');
-      html=`<div class="party-dynamic-card"><h4>CEVAP KONTROLÜ</h4><button class="party-action" id="revealName">Cevabı göster</button><div id="nameAnswer" class="party-result hidden">${escape(entry.name)}</div><div class="party-player-row" style="margin-top:10px"><span>Doğru bilen oyuncu</span><select id="nameWinner" class="party-input" style="max-width:180px"><option value="">Seç...</option>${state.players.map(p=>`<option>${escape(p)}</option>`).join('')}</select><button class="party-action" id="awardName">+1 puan</button></div></div>${scoreBoard()}`;
+      html=`<div class="party-dynamic-card"><h4>CEVAP KONTROLÜ</h4><button class="party-action" id="revealName">Cevabı göster</button><div id="nameAnswer" class="party-result hidden">${escape(entry.name)}</div><div class="party-player-row" style="margin-top:10px"><span>Doğru bilen oyuncu</span><select id="nameWinner" class="party-input" style="max-width:180px"><option value="">Seç...</option>${state.players.map(p=>`<option>${escape(p)}</option>`).join('')}</select><button class="party-action" id="awardName" disabled>+1 puan</button></div></div>${scoreBoard()}`;
     }
+    if(!html.includes('PUAN TABLOSU'))html+=scoreBoard();
     $('partyDynamic').innerHTML=html;
+    updatePartyPlayers(g==='dream'?state.currentDreamPlayer:'');
   }
-  function close(){ if(state.quickTimer)clearInterval(state.quickTimer);state.quickTimer=null;$('partyModal').classList.add('hidden');document.body.style.overflow=''; }
+  function close(){ if(state.quickTimer)clearInterval(state.quickTimer);if(state.memoryTimer)clearInterval(state.memoryTimer);state.quickTimer=null;state.memoryTimer=null;$('partyModal').classList.add('hidden');document.body.style.overflow=''; }
   document.querySelectorAll('[data-party]').forEach(card=>card.addEventListener('click',()=>open(card.dataset.party)));
   $('partyClose').addEventListener('click',close);$('partyModal').addEventListener('click',e=>{if(e.target===$('partyModal'))close()});
   $('partyBegin').addEventListener('click',start);
-  $('partyNext').addEventListener('click',()=>{if(state.game==='dream'&&state.players.every((p,i)=>state.picks[i].length>=5)){$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden');return}next()});
-  $('partyBack').addEventListener('click',()=>{$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden')});
-  $('partyReset').addEventListener('click',()=>{if(confirm('Bu oyunu baştan başlatmak istiyor musun?')){$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden')}});
+  $('partyNext').addEventListener('click',()=>{if(state.finished){start();return}next()});
+  $('partyBack').addEventListener('click',()=>{if(state.quickTimer)clearInterval(state.quickTimer);if(state.memoryTimer)clearInterval(state.memoryTimer);state.quickTimer=null;state.memoryTimer=null;$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden')});
+  $('partyReset').addEventListener('click',()=>{if(confirm('Bu oyunu baştan başlatmak istiyor musun?')){if(state.quickTimer)clearInterval(state.quickTimer);if(state.memoryTimer)clearInterval(state.memoryTimer);state.quickTimer=null;state.memoryTimer=null;$('partyPlay').classList.add('hidden');$('partySetup').classList.remove('hidden');state.finished=false}});
   $('partyDynamic').addEventListener('click',e=>{
     const mysteryAnswer=e.target.closest('[data-mystery-answer]');if(mysteryAnswer){$('mysteryAnswer').textContent='Sunucu yanıtı: '+mysteryAnswer.dataset.mysteryAnswer;$('mysteryAnswer').classList.remove('hidden');return}
     if(e.target.id==='mysteryHint'){$('mysteryHintText').classList.toggle('hidden');return}
@@ -322,13 +373,13 @@
     if(e.target.id==='artistReveal'){$('artistResult').classList.toggle('hidden');return}
     if(e.target.id==='memoryHide'){$('memoryList').classList.add('hidden');$('partyPrompt').textContent='Hatırladıklarınızı sırayla söyleyin!';return}
     if(e.target.id==='memoryReveal'){$('memoryAnswer').classList.toggle('hidden');return}
-    if(e.target.id==='memoryStart'){let left=Number($('memoryTimer').textContent);e.target.disabled=true;const timer=setInterval(()=>{left--;if($('memoryTimer'))$('memoryTimer').textContent=left;if(left<=0){clearInterval(timer);$('memoryList')?.classList.add('hidden');$('partyPrompt').textContent='Süre bitti! Hatırladıklarınızı söyleyin.';e.target.disabled=false;e.target.textContent='Süreyi yeniden başlat';}},1000);return}
+    if(e.target.id==='memoryStart'){if(state.memoryTimer)clearInterval(state.memoryTimer);let left=Number($('memoryTimer').textContent);e.target.disabled=true;state.memoryTimer=setInterval(()=>{left--;if($('memoryTimer'))$('memoryTimer').textContent=left;if(left<=0){clearInterval(state.memoryTimer);state.memoryTimer=null;$('memoryList')?.classList.add('hidden');$('partyPrompt').textContent='Süre bitti! Hatırladıklarınızı söyleyin.';e.target.disabled=false;e.target.textContent='Süreyi yeniden başlat';}},1000);return}
     const secretShow=e.target.closest('[data-secret-show]');if(secretShow){const i=Number(secretShow.dataset.secretShow),p=state.players[i],row=secretShow.closest('.party-secret-row');const box=$(`secretState${i}`);box.textContent=`Gizli kelimen: “${p===state.liar?state.liarDifferentSecret:state.liarSecret}”. Kelimeyi doğrudan söylemeden konuş.`;box.classList.remove('hidden');secretShow.classList.add('hidden');row.querySelector(`[data-secret-hide="${i}"]`).classList.remove('hidden');return}
     const secretHide=e.target.closest('[data-secret-hide]');if(secretHide){const i=Number(secretHide.dataset.secretHide),row=secretHide.closest('.party-secret-row'),box=$(`secretState${i}`);box.textContent='Bilgi gizlendi ve bu tur için kilitlendi.';secretHide.classList.add('hidden');row.querySelector(`[data-secret-show="${i}"]`).disabled=true;row.querySelector(`[data-secret-show="${i}"]`).textContent='Gizlendi';return}
     const whoShow=e.target.closest('[data-whoami-show]');if(whoShow){const i=Number(whoShow.dataset.whoamiShow),p=state.players[i],row=whoShow.closest('.party-secret-row'),box=$(`whoamiState${i}`);box.textContent=`Karakter: ${state.whoamiAssignments[p]}`;box.classList.remove('hidden');whoShow.classList.add('hidden');row.querySelector(`[data-whoami-hide="${i}"]`).classList.remove('hidden');return}
     const whoHide=e.target.closest('[data-whoami-hide]');if(whoHide){const i=Number(whoHide.dataset.whoamiHide),row=whoHide.closest('.party-secret-row'),box=$(`whoamiState${i}`);box.textContent='Karakter gizlendi ve bu tur için kilitlendi.';whoHide.classList.add('hidden');row.querySelector(`[data-whoami-show="${i}"]`).disabled=true;row.querySelector(`[data-whoami-show="${i}"]`).textContent='Gizlendi';return}
     const roster=e.target.closest('[data-roster]');if(roster){const i=Number(roster.dataset.roster),p=state.currentDreamPlayer,idx=state.players.indexOf(p),name=state.currentDreamOptions[i];if(name&&state.picks[idx].length<5&&!state.selectedRoster.includes(name)){state.picks[idx].push(name);state.selectedRoster.push(name);next()}return}
-    const score=e.target.closest('[data-score]');if(score){const p=score.dataset.score;state.score[p]=Math.max(0,(state.score[p]||0)+Number(score.dataset.delta));const values=$('partyDynamic').querySelectorAll('[data-score]');values.forEach(b=>{if(b.dataset.score===p)b.closest('.party-player-row').querySelector('span').textContent=state.score[p]+' puan'});return}
+    const score=e.target.closest('[data-score]');if(score){const p=score.dataset.score;state.score[p]=Math.max(0,(state.score[p]||0)+Number(score.dataset.delta));updateScoreDisplay(p);return}
     if(e.target.id==='spinWheel'){const chosen=state.players[Math.floor(Math.random()*state.players.length)];const action=pickUnused(wheelActions);$('wheelResult').textContent='🎯 '+chosen;$('wheelAction').textContent='Görev: '+action;$('partyKicker').textContent='ÇARKIN SEÇİMİ';$('partyPrompt').textContent=chosen;return}
     if(e.target.id==='startQuickTimer'){
       if(state.quickTimer)clearInterval(state.quickTimer);
@@ -336,11 +387,11 @@
       state.quickTimer=setInterval(()=>{left--;timer.textContent=left;if(left<=0){clearInterval(state.quickTimer);state.quickTimer=null;timer.textContent='SÜRE BİTTİ';startBtn.disabled=false;}},1000);return;
     }
     if(e.target.id==='resetQuickTimer'){if(state.quickTimer)clearInterval(state.quickTimer);state.quickTimer=null;state.quickSeconds=10;$('quickTimer').textContent='10';$('startQuickTimer').disabled=false;return}
-    if(e.target.id==='awardKnow'){const p=$('knowWinner').value;if(p){state.score[p]=(state.score[p]||0)+1;$('partyDynamic').querySelectorAll('[data-score]').forEach(b=>{if(b.dataset.score===p){const row=b.closest('.party-player-row');const spans=row.querySelectorAll('span');if(spans.length>1)spans[1].textContent=state.score[p]+' puan';}});$('awardKnow').textContent='Puan eklendi ✓';$('awardKnow').disabled=true;}return}
-    if(e.target.id==='revealName'){$('nameAnswer').classList.remove('hidden');return}
-    if(e.target.id==='awardName'){const p=$('nameWinner').value;if(p){state.score[p]=(state.score[p]||0)+1;const el=$('partyDynamic').querySelector(`[data-score="${CSS.escape(p)}"]`);if(el)el.closest('.party-player-row').querySelector('span').textContent=state.score[p]+' puan';}return}
+    if(e.target.id==='awardKnow'){const p=$('knowWinner').value;if(p){state.score[p]=(state.score[p]||0)+1;updateScoreDisplay(p);$('awardKnow').textContent='Puan eklendi ✓';$('awardKnow').disabled=true;}return}
+    if(e.target.id==='revealName'){$('nameAnswer').classList.remove('hidden');$('awardName').disabled=false;return}
+    if(e.target.id==='awardName'){const p=$('nameWinner').value;if(p){state.score[p]=(state.score[p]||0)+1;updateScoreDisplay(p);$('awardName').textContent='Puan eklendi ✓';$('awardName').disabled=true;}return}
     if(e.target.id==='checkEstimates'){
-      const vals=[...$('partyDynamic').querySelectorAll('[data-estimate]')].map(i=>({p:i.dataset.estimate,v:Number(i.value)})).filter(x=>Number.isFinite(x.v)&&x.v!==0);if(!vals.length)return;const target=state.current.a;const best=Math.min(...vals.map(x=>Math.abs(x.v-target)));const winners=vals.filter(x=>Math.abs(x.v-target)===best);winners.forEach(x=>state.score[x.p]=(state.score[x.p]||0)+1);$('estimateResult').innerHTML=`<div class="party-result">Doğru cevap: ${target.toLocaleString('tr-TR')}<br>En yakın: ${winners.map(x=>escape(x.p)).join(', ')} (+1 puan)</div>`;return;
+      const inputs=[...$('partyDynamic').querySelectorAll('[data-estimate]')];const vals=inputs.map(i=>({p:i.dataset.estimate,raw:i.value.trim(),v:Number(i.value)})).filter(x=>x.raw!==''&&Number.isFinite(x.v));if(!vals.length){$('estimateResult').innerHTML='<div class="party-result">En az bir oyuncu için tahmin girin.</div>';return}const target=state.current.a;const best=Math.min(...vals.map(x=>Math.abs(x.v-target)));const winners=vals.filter(x=>Math.abs(x.v-target)===best);winners.forEach(x=>{state.score[x.p]=(state.score[x.p]||0)+1;updateScoreDisplay(x.p)});inputs.forEach(input=>input.disabled=true);e.target.disabled=true;$('estimateResult').innerHTML=`<div class="party-result">Doğru cevap: ${target.toLocaleString('tr-TR')}<br>En yakın: ${winners.map(x=>escape(x.p)).join(', ')} (+1 puan)</div>`;return;
     }
   });
   $('partyDynamic').addEventListener('change',e=>{});

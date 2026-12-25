@@ -2,8 +2,6 @@ const $ = (id) => document.getElementById(id);
 const catalog = {
   food: {title:"Yemek İhalesi",emoji:"\ud83e\udd58",label:"YEMEK",items:["Kısır", "Adana Kebap", "Mantı", "Suşi", "Lahmacun", "İskender", "Pizza", "Mercimek Çorbası", "Künefe", "Hamburger"]},
   dessert: {title:"Tatlı İhalesi",emoji:"\ud83c\udf70",label:"TATLI",items:["San Sebastian Cheesecake", "Baklava", "Tiramisu", "Profiterol", "Kazandibi", "Magnolia", "Künefe", "Sufle", "Dondurma", "Trileçe"]},
-  tech: {title:"Teknoloji İhalesi",emoji:"\ud83c\udfa7",label:"TEKNOLOJİ",items:["Kablosuz kulaklık", "Mekanik klavye", "Akıllı saat", "Taşınabilir SSD", "Oyun kolu", "Monitör", "Tablet", "Powerbank", "Mikrofon", "Webcam"]},
-  travel: {title:"Seyahat İhalesi",emoji:"\ud83c\udf34",label:"SEYAHAT",items:["Deniz manzaralı otel gecesi", "Uçak bileti", "Butik kahvaltı", "Spa paketi", "Müze kartı", "Tekne turu", "Şehir içi ulaşım kartı", "Gurme akşam yemeği", "Doğa yürüyüşü turu", "Konser bileti"]},
   pizza: {title:"En İyi Pizza",emoji:"\ud83c\udf55",label:"PİZZA MALZEMESİ",items:["Mozzarella", "Taze fesleğen", "San Marzano domates", "Parmesan", "Mantar", "Siyah zeytin", "Sucuk", "Ananas", "Konserve mısır", "Aşırı acı sos"]},
   burger: {title:"En İyi Hamburger",emoji:"\ud83c\udf54",label:"HAMBURGER MALZEMESİ",items:["Dana smash köfte", "Cheddar", "Karamelize soğan", "Turşu", "Gevrek marul", "Özel burger sosu", "Çıtır bacon", "Olgun domates", "Fazla pişmiş köfte", "Bayat peynir"]},
   cuisine: {title:"Dünya Mutfakları",emoji:"\ud83c\udf0d",label:"DÜNYA MUTFAĞI",items:["Japon suşisi", "İtalyan risottosu", "Meksika tacosu", "Tayland pad thai", "Hint butter chicken", "İspanyol paellası", "Gürcü haçapurisi", "Kore bibimbap", "İngiliz jöleli yemeği", "İskandinav surströmming"]},
@@ -14,25 +12,48 @@ const catalog = {
   animechars: {title:"Anime Karakterleri",emoji:"🍥",label:"ANİME KARAKTERİ",items:["Goku (Dragon Ball)", "Naruto Uzumaki", "Monkey D. Luffy", "Roronoa Zoro", "Itachi Uchiha", "Levi Ackerman", "Satoru Gojo", "Eren Yeager", "Light Yagami", "Vegeta"]},
   wwe: {title:"WWE / SmackDown Güreşçileri",emoji:"🤼",label:"WWE GÜREŞÇİSİ",items:["The Undertaker", "John Cena", "Randy Orton", "Rey Mysterio", "Edge", "Roman Reigns", "Triple H", "The Rock", "Shawn Michaels", "Batista"]},
   anime: {title:"En İyi Animeler",emoji:"🎌",label:"ANİME",items:["Attack on Titan", "Death Note", "One Piece", "Naruto: Shippuden", "Fullmetal Alchemist: Brotherhood", "Hunter x Hunter", "Steins;Gate", "Demon Slayer", "Cowboy Bebop", "Dragon Ball Z"]},
-  villains: {title:"En İyi Villain Karakterleri",emoji:"🦹",label:"VILLAIN KARAKTERİ",items:["Joker (The Dark Knight)", "Darth Vader (Star Wars)", "Thanos (Marvel)", "Hannibal Lecter", "Sauron (The Lord of the Rings)", "Madara Uchiha (Naruto)", "Sōsuke Aizen (Bleach)", "Frieza (Dragon Ball)", "Griffith (Berserk)", "Lord Voldemort (Harry Potter)"]},
+  villains: {title:"En İyi Villain Karakterleri",emoji:"🦹",label:"VILLAIN KARAKTERİ",items:["Joker (The Dark Knight)", "Darth Vader (Star Wars)", "Thanos (Marvel)", "Hannibal Lecter", "Sauron (The Lord of the Rings)", "Lord Voldemort (Harry Potter)"]},
   marvel: {title:"Marvel Savaşı",emoji:"🦸",label:"MARVEL KARAKTERİ",items:["Thor", "Hulk", "Iron Man", "Doctor Strange", "Scarlet Witch", "Thanos", "Captain Marvel", "Loki", "Black Panther", "Spider-Man"]},
   dc: {title:"DC Savaşı",emoji:"🦇",label:"DC KARAKTERİ",items:["Superman", "Batman", "Wonder Woman", "The Flash", "Aquaman", "Darkseid", "Green Lantern", "Shazam", "Martian Manhunter", "Doomsday"]},
-  animebattle: {title:"Anime Evrenleri Savaşı",emoji:"⚔️",label:"ANİME KARAKTERİ",items:["Goku", "Saitama", "Naruto Uzumaki", "Satoru Gojo", "Monkey D. Luffy", "Ichigo Kurosaki", "Madara Uchiha", "Levi Ackerman", "Eren Yeager", "Vegeta"]},
   seriesbattle: {title:"Dizi & Film Karakterleri Savaşı",emoji:"🎬",label:"DİZİ / FİLM KARAKTERİ",items:["John Wick", "Geralt of Rivia", "Homelander", "Walter White", "The Terminator", "Sherlock Holmes", "Darth Vader", "Neo (The Matrix)", "Eleven (Stranger Things)", "Jack Reacher"]},
-  wwebattle: {title:"Güreş Efsaneleri İhalesi",emoji:"🤼",label:"WWE EFSANESİ",items:["The Undertaker", "Stone Cold Steve Austin", "The Rock", "John Cena", "Hulk Hogan", "Shawn Michaels", "Triple H", "Brock Lesnar", "Randy Orton", "Roman Reigns"]},
   mythology: {title:"Mitoloji Savaşı",emoji:"⚡",label:"MİTOLOJİK KARAKTER",items:["Zeus", "Poseidon", "Hades", "Athena", "Thor (Norse mythology)", "Odin", "Loki (Norse mythology)", "Ra", "Anubis", "Hercules"]},
-  footballlegends: {title:"Futbol Efsaneleri İhalesi",emoji:"⚽",label:"FUTBOLCU",items:["Lionel Messi", "Cristiano Ronaldo", "Pelé", "Diego Maradona", "Zinedine Zidane", "Ronaldinho", "Ronaldo Nazário", "Thierry Henry", "Johan Cruyff", "Kylian Mbappé"]}
+  footballlegends: {title:"Futbol Efsaneleri İhalesi",emoji:"⚽",label:"FUTBOLCU",items:["Lionel Messi", "Cristiano Ronaldo", "Pelé", "Diego Maradona", "Zinedine Zidane", "Ronaldinho", "Ronaldo Nazário", "Thierry Henry", "Johan Cruyff", "Kylian Mbappé"]},
+  turkishartists: {title:"En İyi Türk Sanatçılar",emoji:"🎤",label:"TÜRK SANATÇI",items:["Tarkan","Sezen Aksu","Barış Manço","Ajda Pekkan","Cem Karaca","Sertab Erener","Şebnem Ferah","Teoman","Kenan Doğulu","MFÖ"]},
+  turkishrap: {title:"En İyi Türkçe Rapçiler",emoji:"🎙️",label:"TÜRKÇE RAPÇİ",items:["Ceza","Sagopa Kajmer","Şanışer","Ezhel","Norm Ender","Ben Fero","Gazapizm","Fuat Ergin","Murda","Uzi"]},
+  worldrap: {title:"Dünya Rapçileri",emoji:"🌍",label:"DÜNYA RAPÇİSİ",items:["Eminem","Tupac Shakur","The Notorious B.I.G.","Kendrick Lamar","Drake","Jay-Z","Snoop Dogg","Nas","Kanye West","50 Cent"]},
+  basketball: {title:"Basketbol Efsaneleri",emoji:"🏀",label:"BASKETBOLCU",items:["Michael Jordan","LeBron James","Kobe Bryant","Stephen Curry","Shaquille O’Neal","Magic Johnson","Larry Bird","Kareem Abdul-Jabbar","Kevin Durant","Tim Duncan"]},
+  creators: {title:"YouTuber ve Yayıncılar",emoji:"📹",label:"YOUTUBER / YAYINCI",items:["MrBeast","PewDiePie","Enes Batur","Orkun Işıtmak","Ruhi Çenet","Barış Özcan","Danla Bilic","Jahrein","Elraenn","Pqueen"]},
+  hollywood: {title:"Hollywood Yıldızları",emoji:"🎬",label:"HOLLYWOOD YILDIZI",items:["Leonardo DiCaprio","Meryl Streep","Tom Hanks","Brad Pitt","Angelina Jolie","Denzel Washington","Tom Cruise","Julia Roberts","Keanu Reeves","Johnny Depp"]},
 };
 
 // Expanded, shuffled auction pools (100+ choices per character/series category).
-const expandedAuctionPools = {"series": ["Aşk Laftan Anlamaz", "Medcezir", "İçerde", "Çukur", "Söz", "Ufak Tefek Cinayetler", "Kiralık Aşk", "Erkenci Kuş", "Kara Sevda", "Fatmagül'ün Suçu Ne?", "Yaprak Dökümü", "Kavak Yelleri", "Öyle Bir Geçer Zaman ki", "Muhteşem Yüzyıl", "Diriliş Ertuğrul", "Kuruluş Osman", "Payitaht Abdülhamid", "Vatanım Sensin", "Ulan İstanbul", "Poyraz Karayel", "Paramparça", "Kara Para Aşk", "Güneşi Beklerken", "Adını Feriha Koydum", "küçük Kadınlar", "Doktorlar", "Arka Sokaklar", "Çocuklar Duymasın", "Yahşi Cazibe", "Jet Sosyete", "Gibi", "Prens", "Ayak İşleri", "Kardeş Payı", "Düğün Dernek", "Gelsin Hayat Bildiği Gibi", "Kızılcık Şerbeti", "Yalı Çapkını", "Kızıl Goncalar", "Bahar", "İnci Taneleri", "Aile", "Ömer", "Camdaki Kız", "Masumlar Apartmanı", "Doğduğun Ev Kaderindir", "Kırmızı Oda", "Masum", "Fi", "Dip", "Alef", "Bozkır", "Sıfır Bir", "Halka", "Ramo", "Çarpışma", "Eşkıya Dünyaya Hükümdar Olmaz", "Teşkilat", "Yabancı Damat", "Asmalı Konak", "Bir İstanbul Masalı", "Deli Yürek", "Kuzey Güney", "Kurt Seyit ve Şura", "Gönülçelen", "Gönül Dağı", "Seksenler", "Baba Candır", "Aile Arasında", "No: 309", "Dolunay", "Aşk Yeniden", "İnadına Aşk", "Kiraz Mevsimi", "Her Yerde Sen", "Afili Aşk", "Sefirin Kızı", "Sen Çal Kapımı", "Ateş Kuşları", "Üç Kız Kardeş", "Alparslan Büyük Selçuklu", "Uyanış Büyük Selçuklu", "Destan", "Barbaroslar", "Mehmed: Fetihler Sultanı", "Yargı", "Taş Kağıt Makas", "Hudutsuz Sevda", "Sahipsizler", "Kara Ağaç Destanı", "Gaddar", "Deha", "İlk ve Son", "Kuvvetli Bir Alkış", "Kimler Geldi Kimler Geçti", "Bir Başkadır", "Kulüp", "Pera Palas'ta Gece Yarısı", "Erşan Kuneri", "Var Bunlar", "Dünya Bu"], "characters": ["Ali Rıza Bey", "Süleyman Yaman", "Şevket Tekinoğlu", "Ferhunde Yıldız", "Fikret Tekinoğlu", "Oğuz Ayhan", "Nedim Karaçay", "Cemre Çelebi", "Cenk Karaçay", "Civan", "Yamaç Koçovalı", "Vartolu Sadettin", "Sena Koçovalı", "Cumali Koçovalı", "İdris Koçovalı", "Mahir Kara", "Kara", "Sarp Yılmaz", "Mert Karadağ", "Melek Yılmaz", "Mehmet Karahanlı", "Memati Baş", "Abdülhey Çoban", "Testere Necmi", "Laz Ziya", "İskender Büyük", "Hızır Çakırbeyli", "Meryem Çakırbeyli", "Behzat Ç.", "Harun Sinanoğlu", "Akbaba", "Hayalet", "Şule", "Ercüment Çözer", "Nevra Elmas", "Agâh Beyoğlu", "Nevra", "Cevdet", "Azize Günay", "Hilal", "Leon", "Halim", "Bihter Ziyagil", "Behlül Haznedar", "Adnan Ziyagil", "Firdevs Yöreoğlu", "Nihal Ziyagil", "Peyker Yöreoğlu", "Burhan Altıntop", "Aslı Sütçüoğlu", "Volkan Sütçüoğlu", "Cem Sütçüoğlu", "Makbule", "Şesu", "Mecnun Çınar", "İsmail Abi", "Yavuz", "Aksakallı Dede", "Ezel Bayraktar", "Ramiz Karaeski", "Cengiz Atay", "Eyşan Tezcan", "Ali Kırgız", "Kenan Birkan", "Ömer Uçar", "Elif Denizer", "Tahir Kaleli", "Nefes Zorlu", "Vedat Sayar", "Yiğit Koçovalı", "Süreyya", "Faruk Boran", "Esma Boran", "Fikret Boran", "Murat Boran", "Can Divit", "Sanem Aydın", "Emre Divit", "Leyla Aydın", "Aylin Yılmaz", "Ferit Aslan", "Nazlı Pınar", "Demir Yılmaz", "Zeynep Yılmaz", "Yıldız Yılmaz", "Ender Çelebi", "Kaya Ekinci", "Şahika Ekinci", "Seyran Şanlı", "Ferit Korhan", "Kazım Şanlı", "Halis Ağa", "Abidin", "Suna Şanlı", "Orhan Korhan", "Gülgün Korhan", "Doğa Korkmaz", "Fatih Ünal", "Pembe Ünal", "Abdullah Ünal", "Alev Arslan", "Nursema Ünal", "Metehan Ünal", "Kıvılcım Arslan", "Ömer Ünal", "Bahar Özden", "Evren Yalkın", "Seren", "Rengin Çevik", "Çağla", "Ateş Arcalı", "Leyla", "Mira Beylice", "Yaman Koper", "Eylül Buluter", "Selim Serez", "Ender Serez", "Kuzey Tekinoğlu", "Cemre Çayak", "Güney Tekinoğlu", "Handan Tekinoğlu", "Ali Güntan", "Eda Yıldız", "Serkan Bolat", "Aydan Bolat", "Engin Sezgin", "Ceren Başar", "Melo", "Kerem Bürsin karakteri"], "anime": ["Neon Genesis Evangelion", "Code Geass", "Monster", "Vinland Saga", "Jujutsu Kaisen", "Chainsaw Man", "My Hero Academia", "JoJo's Bizarre Adventure", "Tokyo Ghoul", "Black Clover", "Bleach", "One Punch Man", "Mob Psycho 100", "Spy x Family", "Haikyuu!!", "Blue Lock", "Slam Dunk", "Your Lie in April", "Violet Evergarden", "Fruits Basket", "Clannad", "Anohana", "Made in Abyss", "Psycho-Pass", "Parasyte", "Erased", "The Promised Neverland", "Berserk", "Trigun", "Samurai Champloo", "Hajime no Ippo", "Kuroko's Basketball", "Dr. Stone", "Fire Force", "Fairy Tail", "Magi: The Labyrinth of Magic", "Noragami", "Soul Eater", "Durarara!!", "Baccano!", "Great Teacher Onizuka", "Gintama", "Re:Zero", "That Time I Got Reincarnated as a Slime", "Overlord", "Konosuba", "Mushoku Tensei", "The Rising of the Shield Hero", "Sword Art Online", "Log Horizon", "No Game No Life", "The Seven Deadly Sins", "Akame ga Kill!", "Kill la Kill", "Fate/Zero", "Fate/stay night: Unlimited Blade Works", "Hellsing Ultimate", "Black Lagoon", "D.Gray-man", "Inuyasha", "Rurouni Kenshin", "Yu Yu Hakusho", "Sailor Moon", "Cardcaptor Sakura", "Pokémon", "Digimon Adventure", "Yu-Gi-Oh!", "Beyblade", "Doraemon", "Crayon Shin-chan", "Detective Conan", "Case Closed", "Lupin the Third", "Astro Boy", "The Apothecary Diaries", "Frieren: Beyond Journey's End", "Delicious in Dungeon", "Solo Leveling", "Kaiju No. 8", "Dandadan", "Oshi no Ko", "Bocchi the Rock!", "Kaguya-sama: Love Is War", "Komi Can't Communicate", "The Disastrous Life of Saiki K.", "Classroom of the Elite", "Food Wars!", "Initial D", "Wangan Midnight", "Banana Fish", "Nana", "Paradise Kiss", "March Comes in Like a Lion", "Barakamon", "A Place Further than the Universe", "Land of the Lustrous", "Ranking of Kings", "To Your Eternity", "Mushishi", "Mononoke", "The Tatami Galaxy", "FLCL", "Serial Experiments Lain", "Ergo Proxy", "Texhnolyze", "Pluto", "Orb: On the Movements of the Earth"], "animechars": ["Edward Elric", "Alphonse Elric", "Roy Mustang", "Riza Hawkeye", "Mikasa Ackerman", "Armin Arlert", "Erwin Smith", "Reiner Braun", "Annie Leonhart", "Goku Black", "Future Trunks", "Piccolo", "Gohan", "Frieza", "Cell", "Broly", "Kakashi Hatake", "Sakura Haruno", "Shikamaru Nara", "Hinata Hyuga", "Gaara", "Jiraiya", "Orochimaru", "Minato Namikaze", "Obito Uchiha", "Rock Lee", "Neji Hyuga", "Tsunade", "Nami", "Sanji", "Nico Robin", "Franky", "Brook", "Jinbe", "Trafalgar Law", "Portgas D. Ace", "Shanks", "Boa Hancock", "Yuji Itadori", "Megumi Fushiguro", "Nobara Kugisaki", "Ryomen Sukuna", "Kento Nanami", "Maki Zenin", "Toji Fushiguro", "Denji", "Power", "Aki Hayakawa", "Makima", "L Lawliet", "Ryuk", "Genos", "Tatsumaki", "Gon Freecss", "Kurapika", "Hisoka", "Killua Zoldyck", "Ichigo Kurosaki", "Rukia Kuchiki", "Byakuya Kuchiki", "Tanjiro Kamado", "Nezuko Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira", "Kyojuro Rengoku", "Izuku Midoriya", "Katsuki Bakugo", "Shoto Todoroki", "All Might", "Eijiro Kirishima", "Sailor Moon", "Ash Ketchum", "Pikachu", "Doraemon", "Shin-chan", "Spike Spiegel", "Vash the Stampede", "Thorfinn", "Askeladd", "Kenshin Himura", "Yusuke Urameshi", "Hiei", "Kurama", "Sōsuke Aizen", "Kenpachi Zaraki", "Rangiku Matsumoto", "Shoto Aizawa", "Endeavor", "Tomura Shigaraki", "Dabi", "Toga Himiko", "Asta", "Yuno", "Noelle Silva", "Yami Sukehiro", "Natsu Dragneel", "Erza Scarlet", "Gray Fullbuster", "Lucy Heartfilia", "Anya Forger", "Loid Forger", "Yor Forger", "Maomao", "Frieren", "Fern", "Stark", "Rimuru Tempest", "Anos Voldigoad", "Sung Jin-woo", "Jin Mori", "Kageyama Shigeo", "Reigen Arataka", "Koro-sensei", "Nagisa Shiota", "Kaguya Shinomiya", "Miyuki Shirogane", "Haruhi Suzumiya", "Violet Evergarden", "Holo", "Rin Okumura", "Allen Walker", "Dio Brando", "Jotaro Kujo", "Joseph Joestar", "Josuke Higashikata", "Giorno Giovanna", "Maka Albarn", "Black Star", "Inuyasha", "Sesshomaru", "Kagome Higurashi", "Conan Edogawa", "Lelouch Lamperouge", "C.C.", "Light Yagami", "Misa Amane", "Saitama", "Fubuki", "Garou", "Saber", "Rin Tohsaka", "Gilgamesh"], "seriesbattle": ["Thomas Shelby", "Arthur Shelby", "John Shelby", "Polly Gray", "Alfie Solomons", "Jon Snow", "Daenerys Targaryen", "Tyrion Lannister", "Arya Stark", "Cersei Lannister", "Jaime Lannister", "The Hound", "Walter White", "Jesse Pinkman", "Saul Goodman", "Gus Fring", "Mike Ehrmantraut", "Kim Wexler", "Dexter Morgan", "Debra Morgan", "Wednesday Addams", "Enid Sinclair", "Sherlock Holmes", "John Watson", "Professor Moriarty", "Geralt of Rivia", "Yennefer", "Ciri", "Homelander", "Billy Butcher", "Starlight", "Hughie Campbell", "Eleven", "Jim Hopper", "Dustin Henderson", "Max Mayfield", "Steve Harrington", "Rick Grimes", "Daryl Dixon", "Michonne", "Negan", "Joel Miller", "Ellie Williams", "Din Djarin", "Grogu", "Ahsoka Tano", "Obi-Wan Kenobi", "Anakin Skywalker", "Loki", "Wanda Maximoff", "Vision", "Daredevil", "Jessica Jones", "Frank Castle", "Lucifer Morningstar", "Chloe Decker", "Michael Scott", "Dwight Schrute", "Jim Halpert", "Pam Beesly", "Barney Stinson", "Ted Mosby", "Robin Scherbatsky", "Sheldon Cooper", "Leonard Hofstadter", "Penny", "Rachel Green", "Ross Geller", "Chandler Bing", "Monica Geller", "Joey Tribbiani", "Fleabag", "Villanelle", "Elliot Alderson", "Mr. Robot", "Omar Little", "Stringer Bell", "Tony Soprano", "Carmela Soprano", "Don Draper", "Peggy Olson", "Ezel Bayraktar", "Polat Alemdar", "Behzat Ç.", "Süleyman Çakır", "Yamaç Koçovalı", "Vartolu Sadettin", "Bihter Ziyagil", "Behlül Haznedar", "Mecnun Çınar", "Burhan Altıntop", "Can Divit", "Sanem Aydın", "Yaman Koper", "Mira Beylice", "Seyran Şanlı", "Ferit Korhan", "Doğa Korkmaz", "Kıvılcım Arslan", "Bahar Özden", "Agâh Beyoğlu", "Ercüment Çözer", "Ramiz Karaeski", "Cengiz Atay", "Eyşan Tezcan", "Ned Stark", "Brienne of Tarth", "Sansa Stark", "The Professor", "Tokyo", "Berlin", "Nairobi", "Lisbeth Salander", "Thomas Anderson", "Neo", "Morpheus", "Trinity", "Jack Bauer", "House", "Gregory House", "Olivia Pope", "Annalise Keating", "Rue Bennett", "Cassie Howard", "Maddy Perez"], "animebattle": ["Edward Elric", "Roy Mustang", "Mikasa Ackerman", "Armin Arlert", "Erwin Smith", "Reiner Braun", "Annie Leonhart", "Goku Black", "Trunks", "Piccolo", "Gohan", "Frieza", "Cell", "Broly", "Kakashi Hatake", "Sakura Haruno", "Shikamaru Nara", "Hinata Hyuga", "Gaara", "Jiraiya", "Orochimaru", "Minato Namikaze", "Obito Uchiha", "Rock Lee", "Neji Hyuga", "Tsunade", "Nami", "Sanji", "Nico Robin", "Franky", "Brook", "Jinbe", "Trafalgar Law", "Portgas D. Ace", "Shanks", "Boa Hancock", "Yuji Itadori", "Megumi Fushiguro", "Nobara Kugisaki", "Sukuna", "Kento Nanami", "Maki Zenin", "Toji Fushiguro", "Denji", "Power", "Aki Hayakawa", "Makima", "L Lawliet", "Ryuk", "Genos", "Tatsumaki", "Gon Freecss", "Kurapika", "Hisoka", "Killua Zoldyck", "Ichigo Kurosaki", "Rukia Kuchiki", "Byakuya Kuchiki", "Tanjiro Kamado", "Nezuko Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira", "Kyojuro Rengoku", "Izuku Midoriya", "Katsuki Bakugo", "Shoto Todoroki", "All Might", "Eijiro Kirishima", "Anya Forger", "Loid Forger", "Yor Forger", "Frieren", "Fern", "Stark", "Maomao", "Sung Jin-woo", "Rimuru Tempest", "Asta", "Yuno", "Noelle Silva", "Yami Sukehiro", "Natsu Dragneel", "Erza Scarlet", "Gray Fullbuster", "Lucy Heartfilia", "Spike Spiegel", "Vash the Stampede", "Thorfinn", "Askeladd", "Kenshin Himura", "Yusuke Urameshi", "Hiei", "Kurama", "Sōsuke Aizen", "Kenpachi Zaraki", "Dio Brando", "Jotaro Kujo", "Joseph Joestar", "Giorno Giovanna", "Saitama", "Garou", "Lelouch Lamperouge", "Saber", "Gilgamesh", "Koro-sensei", "Nagisa Shiota", "Kaguya Shinomiya", "Miyuki Shirogane", "Shinra Kusakabe", "Arthur Boyle", "Senku Ishigami", "Chrome", "Kyo Sohma", "Tohru Honda", "Violet Evergarden", "Holo", "Rin Okumura", "Allen Walker", "Yato", "Hiyori Iki", "Shinichi Kudo", "Conan Edogawa", "Ash Ketchum", "Pikachu", "Sailor Moon", "Usagi Tsukino"]};
-Object.entries(expandedAuctionPools).forEach(([key, extra]) => { if (catalog[key]) catalog[key].items = [...new Set([...catalog[key].items, ...extra])]; });
+let auctionPoolData = null;
+let auctionPoolDataPromise = null;
+async function loadAuctionPoolData(){
+  if(!auctionPoolDataPromise){
+    auctionPoolDataPromise=fetch('/auction-pools.json',{cache:'force-cache'}).then(response=>response.ok?response.json():null).then(data=>{auctionPoolData=data;if(data&&typeof imagePageMap!=="undefined"){for(const key of ["turkishartists","turkishrap","worldrap","basketball","creators","hollywood"]){const values=[...(data[key]?.popular||[]),...(data[key]?.medium||[])];imagePageMap[key]=Object.fromEntries(values.map(name=>[name,name]));}}return data;}).catch(()=>null);
+  }
+  return auctionPoolDataPromise;
+}
+function normalizeAuctionTier(tier){return tier==='discovery'?'medium':(['popular','medium'].includes(tier)?tier:'mixed')}
+function chooseLocalAuctionItems(key,tier,recentItems=[]){
+  const config=auctionPoolData?.[key];
+  if(!config)return shuffle(catalog[key]?.items||catalog.food.items);
+  const recent=new Set(Array.isArray(recentItems)?recentItems:[]);
+  const fresh=values=>values.filter(item=>!recent.has(item));
+  const available=values=>{const unseen=fresh(values);return unseen.length>=Math.min(5,values.length)?unseen:values};
+  const normalized=normalizeAuctionTier(tier);
+  if(normalized==='popular')return shuffle(available(config.popular)).slice(0,10);
+  if(normalized==='medium')return shuffle(available(config.medium)).slice(0,10);
+  const popular=available(config.popular), medium=available(config.medium);
+  return [...shuffle(popular).slice(0,5),...shuffle(medium).slice(0,5)];
+}
 const emojiMap = {"Kısır":"🥗","Adana Kebap":"🍢","Mantı":"🥟","Suşi":"🍣","Lahmacun":"🫓","İskender":"🥙","Pizza":"🍕","Mercimek Çorbası":"🍲","Künefe":"🧀","Hamburger":"🍔","San Sebastian Cheesecake":"🍰","Baklava":"🥮","Tiramisu":"☕","Profiterol":"🍫","Kazandibi":"🍮","Magnolia":"🍓","Sufle":"🍫","Dondurma":"🍨","Trileçe":"🍮","Kablosuz kulaklık":"🎧","Mekanik klavye":"⌨️","Akıllı saat":"⌚","Taşınabilir SSD":"💾","Oyun kolu":"🎮","Monitör":"🖥️","Tablet":"📱","Powerbank":"🔋","Mikrofon":"🎙️","Webcam":"📷","Deniz manzaralı otel gecesi":"🏨","Uçak bileti":"✈️","Butik kahvaltı":"🥐","Spa paketi":"🧖","Müze kartı":"🎟️","Tekne turu":"⛵","Şehir içi ulaşım kartı":"🚇","Gurme akşam yemeği":"🍽️","Doğa yürüyüşü turu":"🥾","Konser bileti":"🎫","Mozzarella":"🧀","Taze fesleğen":"🌿","San Marzano domates":"🍅","Parmesan":"🧀","Mantar":"🍄","Siyah zeytin":"🫒","Sucuk":"🥓","Ananas":"🍍","Konserve mısır":"🌽","Aşırı acı sos":"🌶️","Dana smash köfte":"🥩","Cheddar":"🧀","Karamelize soğan":"🧅","Turşu":"🥒","Gevrek marul":"🥬","Özel burger sosu":"🥫","Çıtır bacon":"🥓","Olgun domates":"🍅","Fazla pişmiş köfte":"🥩","Bayat peynir":"🧀","Japon suşisi":"🍣","İtalyan risottosu":"🍚","Meksika tacosu":"🌮","Tayland pad thai":"🍜","Hint butter chicken":"🍛","İspanyol paellası":"🥘","Gürcü haçapurisi":"🧀","Kore bibimbap":"🍲","İngiliz jöleli yemeği":"🍮","İskandinav surströmming":"🐟","Moda":"🌊","Bebek":"⛵","Nişantaşı":"🛍️","Caddebostan":"🏖️","Etiler":"🏙️","Balat":"🏘️","Kadıköy":"🚋","Bağcılar":"🏢","Esenyurt":"🏗️","Sultangazi":"🌳","Ezel":"📺","Avrupa Yakası":"🏙️","Kurtlar Vadisi":"🕶️","Aşk-ı Memnu":"🥀","Behzat Ç.":"🚬","Leyla ile Mecnun":"🌙","Şahsiyet":"🎭","Yargı":"⚖️","İşler Güçler":"🎬","İkinci Bahar":"🌸","Ezel Bayraktar":"🕴️","Polat Alemdar":"🕶️","Süleyman Çakır":"🤵","Bihter Ziyagil":"🌹","Burhan Altıntop":"👔","Mecnun Çınar":"🌙","Yılmaz karakteri (İşler Güçler)":"🎥","Harun (Behzat Ç.)":"🕵️","Aslı (Avrupa Yakası)":"💼","İtalya":"🇮🇹","Yunanistan":"🇬🇷","Japonya":"🇯🇵","Maldivler":"🏝️","İsviçre":"🇨🇭","İspanya":"🇪🇸","Tayland":"🇹🇭","Hindistan":"🇮🇳","İzlanda":"🇮🇸","Fas":"🇲🇦","Goku (Dragon Ball)":"🐉","Naruto Uzumaki":"🍥","Monkey D. Luffy":"🏴‍☠️","Roronoa Zoro":"⚔️","Itachi Uchiha":"🐦‍⬛","Levi Ackerman":"🗡️","Satoru Gojo":"👁️","Eren Yeager":"🪽","Light Yagami":"📓","Vegeta":"💥","The Undertaker":"⚰️","John Cena":"🎺","Randy Orton":"🐍","Rey Mysterio":"🎭","Edge":"🔥","Roman Reigns":"👑","Triple H":"👑","The Rock":"💪","Shawn Michaels":"⭐","Batista":"💥","Attack on Titan":"🪽","Death Note":"📓","One Piece":"🏴‍☠️","Naruto: Shippuden":"🍥","Fullmetal Alchemist: Brotherhood":"⚗️","Hunter x Hunter":"🎣","Steins;Gate":"⌚","Demon Slayer":"⚔️","Cowboy Bebop":"🚀","Dragon Ball Z":"🐉","Joker (The Dark Knight)":"🃏","Darth Vader (Star Wars)":"🌑","Thanos (Marvel)":"💎","Hannibal Lecter":"🎭","Sauron (The Lord of the Rings)":"👁️","Madara Uchiha (Naruto)":"🔥","Sōsuke Aizen (Bleach)":"🌀","Frieza (Dragon Ball)":"👽","Griffith (Berserk)":"🦅","Lord Voldemort (Harry Potter)":"🐍"};
 let category = "food", items = [], turn = 0, balance = {A:20,B:20}, collections = {A:[],B:[]}, history = [], source = "demo";
 let pendingAuctionCategory = null;
 let auctionTiersByCategory = {};
 try { auctionTiersByCategory = JSON.parse(localStorage.getItem("bidplay_auction_tiers_by_category") || "{}"); } catch(e) { auctionTiersByCategory = {}; }
-function getCategoryTier(key){ return auctionTiersByCategory[key] || "mixed"; }
+function getCategoryTier(key){ return normalizeAuctionTier(auctionTiersByCategory[key] || "mixed"); }
 function setCategoryTier(key,tier){ auctionTiersByCategory[key]=tier; try{localStorage.setItem("bidplay_auction_tiers_by_category",JSON.stringify(auctionTiersByCategory));}catch(e){} }
 function openAuctionPoolChooser(key){
   pendingAuctionCategory=key;
@@ -56,8 +77,6 @@ const imageCache = new Map(); let imageRequestToken = 0;
 const imagePageMap = {
   food: {"Kısır":"Kisir","Adana Kebap":"Adana kebabı","Mantı":"Manti (food)","Suşi":"Sushi","Lahmacun":"Lahmacun","İskender":"İskender kebap","Pizza":"Pizza","Mercimek Çorbası":"Lentil soup","Künefe":"Knafeh","Hamburger":"Hamburger"},
   dessert: {"San Sebastian Cheesecake":"Basque cheesecake","Baklava":"Baklava","Tiramisu":"Tiramisu","Profiterol":"Profiterole","Kazandibi":"Kazandibi","Magnolia":"Magnolia pudding","Künefe":"Knafeh","Sufle":"Chocolate soufflé","Dondurma":"Dondurma","Trileçe":"Tres leches cake"},
-  tech: {"Kablosuz kulaklık":"Wireless headphones","Mekanik klavye":"Computer keyboard","Akıllı saat":"Smartwatch","Taşınabilir SSD":"Solid-state drive","Oyun kolu":"Game controller","Monitör":"Computer monitor","Tablet":"Tablet computer","Powerbank":"Power bank","Mikrofon":"Microphone","Webcam":"Webcam"},
-  travel: {"Deniz manzaralı otel gecesi":"Hotel","Uçak bileti":"Air travel","Butik kahvaltı":"Breakfast","Spa paketi":"Spa","Müze kartı":"Museum","Tekne turu":"Boat tour","Şehir içi ulaşım kartı":"Public transport","Gurme akşam yemeği":"Fine dining","Doğa yürüyüşü turu":"Hiking","Konser bileti":"Concert"},
   pizza: {"Mozzarella":"Mozzarella","Taze fesleğen":"Basil","San Marzano domates":"San Marzano tomato","Parmesan":"Parmigiano-Reggiano","Mantar":"Mushroom","Siyah zeytin":"Olive","Sucuk":"Sucuk","Ananas":"Pineapple","Konserve mısır":"Sweet corn","Aşırı acı sos":"Hot sauce"},
   burger: {"Dana smash köfte":"Ground beef","Cheddar":"Cheddar cheese","Karamelize soğan":"Caramelized onion","Turşu":"Pickled cucumber","Gevrek marul":"Lettuce","Özel burger sosu":"Hamburger sauce","Çıtır bacon":"Bacon","Olgun domates":"Tomato","Fazla pişmiş köfte":"Hamburger","Bayat peynir":"Cheese"},
   cuisine: {"Japon suşisi":"Sushi","İtalyan risottosu":"Risotto","Meksika tacosu":"Taco","Tayland pad thai":"Pad thai","Hint butter chicken":"Butter chicken","İspanyol paellası":"Paella","Gürcü haçapurisi":"Khachapuri","Kore bibimbap":"Bibimbap","İngiliz jöleli yemeği":"Jelly (dessert)","İskandinav surströmming":"Surströmming"},
@@ -68,30 +87,73 @@ const imagePageMap = {
   animechars: {"Goku (Dragon Ball)":"Son Goku","Naruto Uzumaki":"Naruto Uzumaki","Monkey D. Luffy":"Monkey D. Luffy","Roronoa Zoro":"Roronoa Zoro","Itachi Uchiha":"Itachi Uchiha","Levi Ackerman":"Levi Ackerman","Satoru Gojo":"Satoru Gojo","Eren Yeager":"Eren Yeager","Light Yagami":"Light Yagami","Vegeta":"Vegeta"},
   wwe: {"The Undertaker":"The Undertaker","John Cena":"John Cena","Randy Orton":"Randy Orton","Rey Mysterio":"Rey Mysterio","Edge":"Edge (wrestler)","Roman Reigns":"Roman Reigns","Triple H":"Triple H","The Rock":"Dwayne Johnson","Shawn Michaels":"Shawn Michaels","Batista":"Dave Bautista"},
   anime: {"Attack on Titan":"Attack on Titan","Death Note":"Death Note","One Piece":"One Piece","Naruto: Shippuden":"Naruto: Shippuden","Fullmetal Alchemist: Brotherhood":"Fullmetal Alchemist: Brotherhood","Hunter x Hunter":"Hunter × Hunter","Steins;Gate":"Steins;Gate","Demon Slayer":"Demon Slayer: Kimetsu no Yaiba","Cowboy Bebop":"Cowboy Bebop","Dragon Ball Z":"Dragon Ball Z"},
-  villains: {"Joker (The Dark Knight)":"Joker (The Dark Knight)","Darth Vader (Star Wars)":"Darth Vader","Thanos (Marvel)":"Thanos","Hannibal Lecter":"Hannibal Lecter","Sauron (The Lord of the Rings)":"Sauron","Madara Uchiha (Naruto)":"Madara Uchiha","Sōsuke Aizen (Bleach)":"Sōsuke Aizen","Frieza (Dragon Ball)":"Frieza","Griffith (Berserk)":"Griffith (Berserk)","Lord Voldemort (Harry Potter)":"Lord Voldemort"},
+  villains: {"Joker (The Dark Knight)":"Joker (The Dark Knight)","Darth Vader (Star Wars)":"Darth Vader","Thanos (Marvel)":"Thanos","Hannibal Lecter":"Hannibal Lecter","Sauron (The Lord of the Rings)":"Sauron","Lord Voldemort (Harry Potter)":"Lord Voldemort"},
   marvel: {"Thor":"Thor (Marvel Comics)","Hulk":"Hulk (comics)","Iron Man":"Iron Man","Doctor Strange":"Doctor Strange","Scarlet Witch":"Scarlet Witch","Thanos":"Thanos","Captain Marvel":"Carol Danvers","Loki":"Loki (Marvel Comics)","Black Panther":"Black Panther (character)","Spider-Man":"Spider-Man"},
   dc: {"Superman":"Superman","Batman":"Batman","Wonder Woman":"Wonder Woman","The Flash":"Flash (DC Comics)","Aquaman":"Aquaman","Darkseid":"Darkseid","Green Lantern":"Green Lantern","Shazam":"Shazam (DC Comics)","Martian Manhunter":"Martian Manhunter","Doomsday":"Doomsday (DC Comics)"},
-  animebattle: {"Goku":"Son Goku","Saitama":"Saitama (One-Punch Man)","Naruto Uzumaki":"Naruto Uzumaki","Satoru Gojo":"Satoru Gojo","Monkey D. Luffy":"Monkey D. Luffy","Ichigo Kurosaki":"Ichigo Kurosaki","Madara Uchiha":"Madara Uchiha","Levi Ackerman":"Levi Ackerman","Eren Yeager":"Eren Yeager","Vegeta":"Vegeta"},
   seriesbattle: {"John Wick":"John Wick (character)","Geralt of Rivia":"Geralt of Rivia","Homelander":"Homelander (The Boys)","Walter White":"Walter White (Breaking Bad)","The Terminator":"The Terminator (character)","Sherlock Holmes":"Sherlock Holmes","Darth Vader":"Darth Vader","Neo (The Matrix)":"Neo (The Matrix)","Eleven (Stranger Things)":"Eleven (Stranger Things)","Jack Reacher":"Jack Reacher"},
-  wwebattle: {"The Undertaker":"The Undertaker","Stone Cold Steve Austin":"Stone Cold Steve Austin","The Rock":"Dwayne Johnson","John Cena":"John Cena","Hulk Hogan":"Hulk Hogan","Shawn Michaels":"Shawn Michaels","Triple H":"Triple H","Brock Lesnar":"Brock Lesnar","Randy Orton":"Randy Orton","Roman Reigns":"Roman Reigns"},
   mythology: {"Zeus":"Zeus","Poseidon":"Poseidon","Hades":"Hades","Athena":"Athena","Thor (Norse mythology)":"Thor","Odin":"Odin","Loki (Norse mythology)":"Loki","Ra":"Ra","Anubis":"Anubis","Hercules":"Heracles"},
   footballlegends: {"Lionel Messi":"Lionel Messi","Cristiano Ronaldo":"Cristiano Ronaldo","Pelé":"Pelé","Diego Maradona":"Diego Maradona","Zinedine Zidane":"Zinedine Zidane","Ronaldinho":"Ronaldinho","Ronaldo Nazário":"Ronaldo (Brazilian footballer)","Thierry Henry":"Thierry Henry","Johan Cruyff":"Johan Cruyff","Kylian Mbappé":"Kylian Mbappé"}
 };
+const imageSearchContext = {
+  food:"food dish", dessert:"dessert", pizza:"pizza ingredient", burger:"hamburger ingredient", cuisine:"food dish",
+  istanbul:"Istanbul neighborhood", series:"Turkish television series", characters:"Turkish television character",
+  destinations:"travel destination", animechars:"anime character", wwe:"professional wrestler", anime:"anime series",
+  villains:"fictional villain", marvel:"Marvel Comics character", dc:"DC Comics character", seriesbattle:"film or television character",
+  mythology:"mythological figure", footballlegends:"footballer", turkishartists:"Turkish singer musician", turkishrap:"Turkish rapper", worldrap:"rapper hip hop artist", basketball:"basketball player", creators:"YouTuber streamer", hollywood:"Hollywood actor actress"
+};
+const imageFallbackPage = {
+  food:"Food", dessert:"Dessert", pizza:"Pizza", burger:"Hamburger", cuisine:"Cuisine", istanbul:"Istanbul",
+  series:"Television", characters:"Television", destinations:"Tourism", animechars:"Anime",
+  wwe:"Professional wrestling", anime:"Anime", villains:"Villain", marvel:"Spider-Man", dc:"DC Comics",
+  seriesbattle:"Film", mythology:"Legend", footballlegends:"Association football", turkishartists:"Singer", turkishrap:"Turkish hip hop", worldrap:"Rapper (musician)", basketball:"Basketball", creators:"YouTube", hollywood:"Actor"
+};
+function normalizeImageText(value){
+  return String(value).toLocaleLowerCase("tr-TR").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+async function fetchWikipediaThumbnail(page){
+  if(!page)return null;
+  const response=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(page)}`,{headers:{Accept:"application/json"}});
+  if(!response.ok)return null;
+  const data=await response.json();
+  return data.thumbnail?.source||null;
+}
+async function searchWikipediaThumbnail(name,key){
+  const context=imageSearchContext[key]||"";
+  const queries=[name,`${name} ${context}`.trim()];
+  const ignored=new Set(["the","and","of","in","character","series","film","television","food","dish","turkish","best"]);
+  const terms=normalizeImageText(name).split(" ").filter(term=>term.length>2&&!ignored.has(term));
+  for(const query of [...new Set(queries)]){
+    const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:query,gsrnamespace:"0",gsrlimit:"8",prop:"pageimages",piprop:"thumbnail",pithumbsize:"900",format:"json",origin:"*"});
+    const response=await fetch(`https://en.wikipedia.org/w/api.php?${params}`,{headers:{Accept:"application/json"}});
+    if(!response.ok)continue;
+    const data=await response.json();
+    const pages=Object.values(data.query?.pages||{}).filter(page=>page.thumbnail?.source);
+    const ranked=pages.map(page=>{
+      const title=normalizeImageText(page.title);
+      const matches=terms.filter(term=>title.split(" ").includes(term));
+      return {page,score:terms.length?matches.length/terms.length:0};
+    }).filter(result=>result.score>=0.5).sort((a,b)=>b.score-a.score);
+    if(ranked.length)return ranked[0].page.thumbnail.source;
+  }
+  return null;
+}
 async function loadAuctionImage(name, key){
   const img=$("itemImage"), emoji=$("itemEmoji"); if(!img||!emoji)return;
   const token=++imageRequestToken; img.classList.add("hidden"); img.removeAttribute("src"); emoji.classList.remove("hidden");
   if(!name)return;
-  const page=imagePageMap[key]?.[name]; if(!page)return;
   try {
-    let url=imageCache.get(page);
+    const cacheKey=`${key}:${name}`;
+    let url=imageCache.get(cacheKey);
     if(url===undefined){
-      const response=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(page)}`,{headers:{Accept:"application/json"}});
-      if(!response.ok)throw new Error("image not found");
-      const data=await response.json(); url=data.thumbnail?.source||null; imageCache.set(page,url);
+      const page=imagePageMap[key]?.[name];
+      try{url=await fetchWikipediaThumbnail(page)}catch(e){}
+      if(!url)try{url=await searchWikipediaThumbnail(name,key)}catch(e){}
+      if(!url)try{url=await fetchWikipediaThumbnail(imageFallbackPage[key])}catch(e){}
+      if(url)imageCache.set(cacheKey,url);
     }
     if(token!==imageRequestToken)return;
     if(url){img.src=url;img.alt=name;img.classList.remove("hidden");emoji.classList.add("hidden");}
-  } catch(e) { /* Keep the emoji rather than show an unrelated image. */ }
+  } catch(e) { /* Keep the item label visible when the image service is unavailable. */ }
 }
 function render(){
   const done=turn>=10, current=items[turn];
@@ -118,20 +180,22 @@ function render(){
   $("historyList").innerHTML=history.map(h=>`<div><span>${h.round}. ${escapeHtml(h.item)} → ${h.player}</span><b>$${h.price}</b></div>`).join("");
   $("finishPanel").classList.toggle("hidden",!done);$("itemCard").classList.toggle("hidden",done);$("price-panel")?.classList.toggle("hidden",done);
   document.querySelector(".price-panel").classList.toggle("hidden",done);document.querySelector(".sell-actions").classList.toggle("hidden",done);
-  $("sourceLabel").textContent=source==="ai"?"✦ AI tarafından oluşturuldu":source==="fallback"?"✦ Hazır içerik havuzu (AI yedeği)":"✦ Demo içerik havuzu";
+  $("sourceLabel").textContent=source==="ai"?"✦ AI tarafından oluşturuldu":source==="fallback"?"✦ Hazır içerik havuzu (AI yedeği)":source==="local"?"✦ Cihazındaki hazır içerik havuzu":"✦ Hazır içerik havuzu";
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function startGame(key, chosenTier){
   category=key==="surprise"?shuffle(Object.keys(catalog))[0]:key;
-  items=shuffle(catalog[category].items);source="demo";
-  const tier=chosenTier || getCategoryTier(category);
+  const tier=normalizeAuctionTier(chosenTier || getCategoryTier(category));
   setCategoryTier(category,tier);
-  const recentKey="bidplay_recent_auction_v1";
+  await loadAuctionPoolData();
+  const recentKey="bidplay_recent_auction_v2";
+  const recentBucket=category+":"+tier;
   let recent={};try{recent=JSON.parse(localStorage.getItem(recentKey)||"{}")}catch(e){recent={}}
-  const recentItems=Array.isArray(recent[category])?recent[category]:[];
-  try{const r=await fetch("/api/generate-auction",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,tier,recentItems})});if(r.ok){const data=await r.json();if(Array.isArray(data.items)&&data.items.length===10){items=data.items;source=data.source||"curated";}}
-  }catch(e){/* local fallback remains playable */}
-  recent[category]=[...items,...recentItems].filter((x,i,a)=>a.indexOf(x)===i).slice(0,60);
+  const recentItems=Array.isArray(recent[recentBucket])?recent[recentBucket]:[];
+  items=chooseLocalAuctionItems(category,tier,recentItems);source="local";
+  try{const r=await fetch("/api/generate-auction",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({category,tier,recentItems})});if(r.ok){const data=await r.json();if(Array.isArray(data.items)&&data.items.length===10){items=data.items;source=data.source||"curated";}}}
+  catch(e){/* Bundled category pools keep Android playable without the API. */}
+  recent[recentBucket]=[...items,...recentItems].filter((x,i,a)=>a.indexOf(x)===i).slice(0,40);
   try{localStorage.setItem(recentKey,JSON.stringify(recent))}catch(e){}
   turn=0;balance={A:20,B:20};collections={A:[],B:[]};history=[];
   $("gameModal").classList.remove("hidden");document.body.style.overflow="hidden";setPrice(1);render();
@@ -151,19 +215,19 @@ function showCategory(which){
   $("games").classList.toggle("hidden",which!=="auction");
   $("partyGames").classList.toggle("hidden",which!=="party");
   const target=which==="auction"?$("games"):$("partyGames");
-  target.scrollIntoView({behavior:"smooth",block:"start"});
+  window.scrollTo({left:0,top:target.getBoundingClientRect().top+window.scrollY,behavior:"smooth"});
 }
 document.querySelectorAll("[data-open-category]").forEach(button=>button.addEventListener("click",()=>showCategory(button.dataset.openCategory)));
 document.querySelectorAll("[data-category-back]").forEach(button=>button.addEventListener("click",()=>{
   $("games").classList.add("hidden");$("partyGames").classList.add("hidden");$("gameCategories").classList.remove("hidden");
-  $("gameCategories").scrollIntoView({behavior:"smooth",block:"start"});
+  window.scrollTo({left:0,top:$("gameCategories").getBoundingClientRect().top+window.scrollY,behavior:"smooth"});
 }));
 document.querySelectorAll(".game-card[data-category]").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".game-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");openAuctionPoolChooser(card.dataset.category)}));
 $("auctionPoolStart").addEventListener("click",()=>{if(!pendingAuctionCategory)return;const key=pendingAuctionCategory;const tier=document.querySelector('input[name="auctionPoolChoice"]:checked')?.value||"mixed";setCategoryTier(key,tier);closeAuctionPoolChooser();startGame(key,tier)});
 $("auctionPoolClose").addEventListener("click",closeAuctionPoolChooser);
 $("auctionPoolCancel").addEventListener("click",closeAuctionPoolChooser);
 $("auctionPoolModal").addEventListener("click",e=>{if(e.target===$("auctionPoolModal"))closeAuctionPoolChooser()});
-$("quickStart").addEventListener("click",()=>showCategory("auction"));
+$("quickStart").addEventListener("click",()=>$("gameCategories").scrollIntoView({behavior:"smooth",block:"start"}));
 $("surpriseStart").addEventListener("click",()=>openAuctionPoolChooser(shuffle(Object.keys(catalog))[0]));
 $("closeModal").addEventListener("click",()=>{$("gameModal").classList.add("hidden");document.body.style.overflow=""});
 $("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal")){$("gameModal").classList.add("hidden");document.body.style.overflow=""}});

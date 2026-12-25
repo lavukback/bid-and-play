@@ -1,6 +1,7 @@
 services:
   - type: web
     name: bid-and-play
+    branch: ios-app
     runtime: node
     plan: free
     buildCommand: npm install

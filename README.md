@@ -16,7 +16,8 @@ Türkçe, açık temalı, responsive iki kişilik mini ihale oyunu. Bu sürümde
 
 ## Oyun özellikleri
 - Aynı cihazda iki oyuncu
-- Yemek, tatlı, teknoloji, seyahat ve sürpriz ihale kategorileri
+- 24 ihale kategorisi
+- Kategoriye göre Efsaneler, Orta Seviye ve Karışık Efsaneler içerik havuzu
 - 10 ürünlük tur akışı
 - İki oyuncu için $20 başlangıç bütçesi
 - Her oyuncunun en fazla 5 ürün toplaması
@@ -24,6 +25,7 @@ Türkçe, açık temalı, responsive iki kişilik mini ihale oyunu. Bu sürümde
 - Bütçeye göre satış sınırları
 - Koleksiyonlar, ihale geçmişi ve oyunu sıfırlama
 - Mobil uyumlu ana sayfa ve oyun odası
+- Hazır ihale havuzları Android uygulamasında internet bağlantısı olmadan da kullanılabilir
 - API anahtarı varsa sunucu üzerinden isteğe bağlı AI ürün üretimi
 
 ## Henüz eklenmeyenler
@@ -36,4 +38,6 @@ Türkçe, açık temalı, responsive iki kişilik mini ihale oyunu. Bu sürümde
 
 ## Yeni parti oyunları (ilk sürüm)
 
-Platforma tek telefon üzerinden sunuculuk yapılan dokuz parti oyunu eklendi: Son Karar, Rüya Kadro (7 tema modu), Mahkeme, Kim Yalan Söylüyor?, Tarafını Seç, Grubun Kararı, Hikâyeyi Tamamla, Yaklaş Bakalım ve Karışık İsimler. Oyuncu adları oyun başlangıcında girilir; parti oyunları 2–10 kişilik grupları destekler (Mahkeme ve Kim Yalan Söylüyor? için en az 3 kişi önerilir). Parti oyunları tarayıcıda istemci tarafında çalışır; yeni API gerektirmez. Mevcut ihale oyununun kodu korunmuştur.
+Platformda tek telefon üzerinden sunulan 18 parti oyunu bulunur. Oyuncu adları oyun başlangıcında girilir, tur sayısı seçilir ve her turda puan tablosu kullanılabilir. Mahkeme, Kim Yalan Söylüyor?, Grubun Kararı, Casus Kim? ve Sahte Ressam en az üç kişiyle oynanır. Parti oyunları tarayıcıda istemci tarafında çalışır; yeni API gerektirmez.
+
+İhale havuzları `public/auction-pools.json` içinde kategori başına ayrı Efsaneler ve Orta Seviye listeleriyle tanımlanır. Karışık havuz her iki listeden de seçenek alır. Site API'si ve Android'in yerel yedeği aynı veri dosyasını kullanır. Seçenek fotoğrafları Wikipedia sayfa görsellerinden aranır; eşleşme yoksa kategoriye ait fotoğraf gösterilir.
